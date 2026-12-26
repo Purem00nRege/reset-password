@@ -1,1 +1,209 @@
 
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resetare parolă | Rednova</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #080808;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.container {
+    width: 360px;
+    max-width: 90%;
+    padding: 35px;
+    background: #111;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.logo {
+    color: #ff1744;
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+h2 {
+    margin-bottom: 8px;
+}
+
+p {
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 13px;
+    border: 1px solid #333;
+    border-radius: 7px;
+    background: #191919;
+    color: white;
+    outline: none;
+}
+
+input:focus {
+    border-color: #ff1744;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #ff1744;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #d91439;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="logo">REDNOVA</div>
+
+    <h2>Resetare parolă</h2>
+    <p>Introdu noua parolă pentru contul tău.</p>
+
+    <form id="resetForm">
+        <input
+            type="password"
+            id="password"
+            placeholder="Parolă nouă"
+            minlength="6"
+            required
+        >
+
+        <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirmă parola"
+            minlength="6"
+            required
+        >
+
+        <button id="submitBtn" type="submit">
+            Schimbă parola
+        </button>
+    </form>
+
+    <div id="message"></div>
+</div>
+
+<script>
+const SUPABASE_URL =
+    "https://mclojbxknocojhudcxqj.supabase.co";
+
+const SUPABASE_KEY =
+    "sb_publishable_IaQhWeaMcVeRyk8J0CHHuQ_hDORYbjR";
+
+const supabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+const form = document.getElementById("resetForm");
+const message = document.getElementById("message");
+const button = document.getElementById("submitBtn");
+
+let sessionReady = false;
+
+async function initialize() {
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error) {
+        message.textContent = "Link invalid sau expirat.";
+        return;
+    }
+
+    sessionReady = !!data.session;
+
+    if (!sessionReady) {
+        message.textContent =
+            "Deschide linkul de resetare primit pe email.";
+    }
+}
+
+initialize();
+
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const password =
+        document.getElementById("password").value;
+
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+    if (password !== confirmPassword) {
+        message.textContent = "Parolele nu coincid!";
+        return;
+    }
+
+    if (!sessionReady) {
+        message.textContent =
+            "Linkul de resetare nu este valid sau a expirat.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Se actualizează...";
+
+    const { error } = await supabase.auth.updateUser({
+        password: password
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        button.disabled = false;
+        button.textContent = "Schimbă parola";
+        return;
+    }
+
+    message.textContent =
+        "Parola a fost schimbată cu succes!";
+
+    form.reset();
+    button.textContent = "Parolă schimbată";
+});
+</script>
+
+</body>
+</html>
