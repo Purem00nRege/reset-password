@@ -737,7 +737,6 @@ let pendingProduct=null;
 const productCatalog={cs2:{name:"REDNOVA for CS2",game:"Counter-Strike 2",price:"€19.99",period:"30 days"},fortnite:{name:"REDNOVA for Fortnite",game:"Fortnite",price:"€14.99",period:"30 days"},dbd:{name:"REDNOVA for Dead by Daylight",game:"Dead by Daylight",price:"€9.99",period:"30 days"}};
 function showView(name){
  if(isPasswordRecoveryFlow&&name!=="reset")name="reset";
- if(name==="home"&&isAuthenticated)name="profile";
  document.querySelectorAll(".nav-links a").forEach(a=>a.classList.toggle("nav-current",(name==="home"&&a.hasAttribute("data-home"))||(name==="products"&&a.dataset.view==="products")));
  views.forEach(v=>{const el=document.getElementById(v+"View");if(el)el.classList.toggle("active",v!=="home"&&v===name)});
  homeView.style.display=name==="home"?"block":"none";
@@ -860,6 +859,8 @@ async function renderProfile(user){
 async function syncAuth(){
  const {data}=await supabaseClient.auth.getSession();
  isAuthenticated=!!data.session&&!isPasswordRecoveryFlow;
+ const heroButtons=document.querySelector(".hero-buttons");
+ if(heroButtons)heroButtons.classList.toggle("hidden",isAuthenticated);
  if(data.session&&!isPasswordRecoveryFlow){
   await renderProfile(data.session.user);
   document.getElementById("navActions").innerHTML='<button class="btn btn-primary" data-profile>My Profile ↗</button>';
