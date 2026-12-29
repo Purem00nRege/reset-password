@@ -657,6 +657,14 @@ body:before{
 <script>
 const SUPABASE_URL = "https://mclojbxknocojhudcxqj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_IaQhWeaMcVeRyk8J0CHHuQ_hDORYbjR";
+/* Detect password-recovery links before Supabase restores any previous session. */
+const initialHashParams = new URLSearchParams(location.hash.replace(/^#/, ""));
+const initialQueryParams = new URLSearchParams(location.search);
+let isPasswordRecoveryFlow =
+ initialHashParams.get("type") === "recovery" ||
+ initialQueryParams.get("type") === "recovery" ||
+ (initialQueryParams.has("token_hash") && initialQueryParams.get("type") === "recovery");
+
 let rememberChoice = localStorage.getItem("rednova_remember") !== "false";
 const authStorage = {
  getItem: async key => (rememberChoice ? localStorage : sessionStorage).getItem(key),
@@ -672,6 +680,7 @@ let isAuthenticated=false;
 let pendingProduct=null;
 const productCatalog={cs2:{name:"REDNOVA for CS2",game:"Counter-Strike 2",price:"€19.99",period:"30 days"},fortnite:{name:"REDNOVA for Fortnite",game:"Fortnite",price:"€14.99",period:"30 days"},dbd:{name:"REDNOVA for Dead by Daylight",game:"Dead by Daylight",price:"€9.99",period:"30 days"}};
 function showView(name){
+ if(isPasswordRecoveryFlow&&name!=="reset")name="reset";
  if(name==="home"&&isAuthenticated)name="profile";
  document.querySelectorAll(".nav-links a").forEach(a=>a.classList.toggle("nav-current",(name==="home"&&a.hasAttribute("data-home"))||(name==="products"&&a.dataset.view==="products")));
  views.forEach(v=>{const el=document.getElementById(v+"View");if(el)el.classList.toggle("active",v!=="home"&&v===name)});
@@ -794,14 +803,21 @@ async function renderProfile(user){
 }
 async function syncAuth(){
  const {data}=await supabaseClient.auth.getSession();
- isAuthenticated=!!data.session;
- if(data.session){await renderProfile(data.session.user);document.getElementById("navActions").innerHTML='<button class="btn btn-primary" data-profile>My Profile ↗</button>';document.querySelector("[data-profile]").addEventListener("click",()=>showView("profile"))}
- else{document.getElementById("navActions").innerHTML='<button class="btn" data-go="login">Login</button><button class="btn btn-primary" data-go="register">Register</button>';document.querySelectorAll("#navActions [data-go]").forEach(el=>el.addEventListener("click",()=>showView(el.dataset.go)))}
+ isAuthenticated=!!data.session&&!isPasswordRecoveryFlow;
+ if(data.session&&!isPasswordRecoveryFlow){
+  await renderProfile(data.session.user);
+  document.getElementById("navActions").innerHTML='<button class="btn btn-primary" data-profile>My Profile ↗</button>';
+  document.querySelector("[data-profile]").addEventListener("click",()=>showView("profile"));
+ }else{
+  document.getElementById("navActions").innerHTML='<button class="btn" data-go="login">Login</button><button class="btn btn-primary" data-go="register">Register</button>';
+  document.querySelectorAll("#navActions [data-go]").forEach(el=>el.addEventListener("click",()=>showView(el.dataset.go)));
+ }
 }
 supabaseClient.auth.onAuthStateChange((event,session)=>{setTimeout(async()=>{
- isAuthenticated=!!session;
- if(session)await renderProfile(session.user);
- if(event==="PASSWORD_RECOVERY")showView("reset");
+ if(event==="PASSWORD_RECOVERY")isPasswordRecoveryFlow=true;
+ isAuthenticated=!!session&&!isPasswordRecoveryFlow;
+ if(session&&!isPasswordRecoveryFlow)await renderProfile(session.user);
+ if(isPasswordRecoveryFlow)showView("reset");
  await syncAuth();
 },0)});
 
@@ -956,8 +972,11 @@ document.getElementById("resetForm").addEventListener("submit",async e=>{
   const {error:signOutError}=await supabaseClient.auth.signOut({scope:"local"});
   if(signOutError)throw signOutError;
 
+  isPasswordRecoveryFlow=false;
+  isAuthenticated=false;
   cleanHash();
   document.getElementById("resetForm").reset();
+  await syncAuth();
   showView("login");
   setMessage("loginMessage","Your password has been updated. Sign in with your new password.","success");
  }catch(error){
@@ -972,12 +991,55 @@ document.getElementById("logoutButton").addEventListener("click",async()=>{
 });
 
 async function boot(){
- const params=new URLSearchParams(location.hash.slice(1));const query=new URLSearchParams(location.search);
+ const params=new URLSearchParams(location.hash.replace(/^#/,""));
+ const query=new URLSearchParams(location.search);
  const authError=params.get("error_description")||query.get("error_description");
- if(authError){showView("login");setMessage("loginMessage",authError.replace(/\+/g," "));return}
- const recovery=params.get("type")==="recovery"||query.get("type")==="recovery";
- if(recovery){showView("reset");const access=params.get("access_token"),refresh=params.get("refresh_token");if(access&&refresh){const {error}=await supabaseClient.auth.setSession({access_token:access,refresh_token:refresh});if(error)setMessage("resetMessage","Link invalid: "+error.message)}else{const {data}=await supabaseClient.auth.getSession();if(!data.session)setMessage("resetMessage","This link has expired or is invalid.")}return}
- const {data}=await supabaseClient.auth.getSession();if(data.session){await syncAuth();showView("profile")}else showView("home");
+ if(authError){
+  isPasswordRecoveryFlow=false;
+  showView("login");
+  setMessage("loginMessage",authError.replace(/\+/g," "));
+  return;
+ }
+
+ const recovery=isPasswordRecoveryFlow||params.get("type")==="recovery"||query.get("type")==="recovery";
+ if(recovery){
+  isPasswordRecoveryFlow=true;
+  isAuthenticated=false;
+  showView("reset");
+
+  const access=params.get("access_token");
+  const refresh=params.get("refresh_token");
+  const code=query.get("code");
+
+  if(access&&refresh){
+   const {error}=await supabaseClient.auth.setSession({
+    access_token:access,
+    refresh_token:refresh
+   });
+   if(error)setMessage("resetMessage","Link invalid: "+error.message);
+  }else if(code){
+   const {error}=await supabaseClient.auth.exchangeCodeForSession(code);
+   if(error)setMessage("resetMessage","Link invalid: "+error.message);
+  }else{
+   const {data,error}=await supabaseClient.auth.getSession();
+   if(error||!data.session){
+    setMessage("resetMessage","This reset link has expired or is invalid. Request a new one.");
+   }
+  }
+
+  await syncAuth();
+  showView("reset");
+  return;
+ }
+
+ const {data}=await supabaseClient.auth.getSession();
+ if(data.session){
+  await syncAuth();
+  showView("profile");
+ }else{
+  await syncAuth();
+  showView("home");
+ }
 }
 boot();
 
