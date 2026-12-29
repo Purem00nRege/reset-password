@@ -721,13 +721,70 @@ document.getElementById("loginForm").addEventListener("submit",async e=>{
  setMessage("loginMessage","Signed in successfully.","success");await syncAuth();if(pendingProduct)openPurchase(pendingProduct);else showView("profile");setBusy(btn,false,"Login");
 });
 document.getElementById("registerForm").addEventListener("submit",async e=>{
- e.preventDefault();const btn=document.getElementById("registerSubmit");const name=document.getElementById("registerName").value.trim();const email=document.getElementById("registerEmail").value.trim();const password=document.getElementById("registerPassword").value;
+ e.preventDefault();
+ const form=e.currentTarget;
+ const btn=document.getElementById("registerSubmit");
+ const name=document.getElementById("registerName").value.trim();
+ const email=document.getElementById("registerEmail").value.trim().toLowerCase();
+ const password=document.getElementById("registerPassword").value;
+ const terms=document.getElementById("terms");
+
+ setMessage("registerMessage","");
+ if(!name){
+  setMessage("registerMessage","Please enter your name.");
+  document.getElementById("registerName").focus();
+  return;
+ }
+ if(!email){
+  setMessage("registerMessage","Please enter your email address.");
+  document.getElementById("registerEmail").focus();
+  return;
+ }
+ if(password.length<6){
+  setMessage("registerMessage","Your password must be at least 6 characters long.");
+  document.getElementById("registerPassword").focus();
+  return;
+ }
+ if(!terms.checked){
+  setMessage("registerMessage","Please confirm that you meet the age requirement and accept the platform terms.");
+  terms.focus();
+  return;
+ }
+
  setBusy(btn,true,"Create your account");
- const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name,name}}});
- if(error){setMessage("registerMessage",error.message);setBusy(btn,false,"Create your account");return}
- if(data.session){setMessage("registerMessage","Account created successfully.","success");await syncAuth();showView("profile")}
- else setMessage("registerMessage","Your account has been created. Check your email to confirm your registration.","success");
- setBusy(btn,false,"Create your account");
+ try{
+  const {data,error}=await supabaseClient.auth.signUp({
+   email,
+   password,
+   options:{data:{full_name:name,name}}
+  });
+  if(error)throw error;
+  if(!data?.user)throw new Error("Supabase did not return a user. Please try again.");
+
+  if(data.session){
+   setMessage("registerMessage","Your account has been created successfully.","success");
+   await syncAuth();
+   showView("profile");
+  }else{
+   setMessage("registerMessage","Your account has been created. Check "+email+" for the confirmation email, then sign in.","success");
+  }
+ }catch(error){
+  const raw=String(error?.message||"");
+  let message=raw||"We couldn't create your account. Please try again.";
+  if(/already registered|user already exists/i.test(raw)){
+   message="An account with this email may already exist. Try signing in instead.";
+  }else if(/password/i.test(raw)&&/(weak|least|short|characters|length)/i.test(raw)){
+   message=raw;
+  }else if(/failed to fetch|network|fetch/i.test(raw)){
+   message="Couldn't connect to REDNOVA authentication. Check your internet connection and try again.";
+  }
+  setMessage("registerMessage",message);
+ }finally{
+  setBusy(btn,false,"Create your account");
+ }
+});
+document.getElementById("terms").addEventListener("invalid",()=>{
+ setMessage("registerMessage","Please confirm that you meet the age requirement and accept the platform terms.");
 });
 document.getElementById("forgotForm").addEventListener("submit",async e=>{
  e.preventDefault();const btn=document.getElementById("forgotSubmit");const email=document.getElementById("forgotEmail").value.trim();setBusy(btn,true,"Send reset link");
