@@ -691,18 +691,106 @@ document.querySelectorAll("[data-home],#brandHome").forEach(el=>el.addEventListe
 document.getElementById("year").textContent=new Date().getFullYear();
 document.getElementById("remember").checked=rememberChoice;
 
+async function findProfileAvatar(userId){
+ if(!userId)return null;
+ const bucket=supabaseClient.storage.from("avatars");
+ const pending=[userId];
+ const visited=new Set();
+ let scanned=0;
+
+ while(pending.length&&scanned<10){
+  const folder=pending.shift();
+  if(visited.has(folder))continue;
+  visited.add(folder);
+  scanned++;
+
+  let result;
+  try{
+   result=await bucket.list(folder,{
+    limit:100,
+    offset:0,
+    sortBy:{column:"updated_at",order:"desc"}
+   });
+  }catch(error){
+   console.warn("Avatar folder lookup failed:",error);
+   continue;
+  }
+
+  if(result.error){
+   console.warn("Avatar folder is not listable:",folder,result.error.message);
+   continue;
+  }
+
+  const entries=result.data||[];
+  const images=entries.filter(file=>{
+   if(!file||file.id===null)return false;
+   const mime=file.metadata?.mimetype||file.metadata?.contentType||file.metadata?.mimeType||"";
+   return /^image\//i.test(mime)||/\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(file.name||"");
+  });
+
+  images.sort((a,b)=>{
+   const aPreferred=/avatar|profile|photo|picture/i.test(a.name||"")?1:0;
+   const bPreferred=/avatar|profile|photo|picture/i.test(b.name||"")?1:0;
+   if(aPreferred!==bPreferred)return bPreferred-aPreferred;
+   return new Date(b.updated_at||b.created_at||0)-new Date(a.updated_at||a.created_at||0);
+  });
+
+  if(images.length){
+   const file=images[0];
+   const objectPath=folder+"/"+file.name;
+   const publicResult=bucket.getPublicUrl(objectPath);
+   if(publicResult?.data?.publicUrl){
+    const separator=publicResult.data.publicUrl.includes("?")?"&":"?";
+    const cacheKey=encodeURIComponent(file.updated_at||file.created_at||file.id||"avatar");
+    return publicResult.data.publicUrl+separator+"v="+cacheKey;
+   }
+  }
+
+  for(const entry of entries){
+   if(entry&&entry.id===null&&entry.name&&entry.name!==".emptyFolderPlaceholder"){
+    pending.push(folder+"/"+entry.name);
+   }
+  }
+ }
+ return null;
+}
+
 async function renderProfile(user){
  if(!user)return;
  const meta=user.user_metadata||{};
  const displayName=meta.full_name||meta.name||meta.username||user.email?.split("@")[0]||"REDNOVA user";
- const avatarUrl=meta.avatar_url||meta.picture||meta.photo_url||null;
+
  document.getElementById("profileName").textContent=displayName;
  document.getElementById("profileEmail").textContent=user.email||"";
  document.getElementById("profileEmailDetail").textContent=user.email||"-";
  document.getElementById("profileCreated").textContent=user.created_at?new Date(user.created_at).toLocaleDateString("en-US"):"-";
- const avatar=document.getElementById("profileAvatar");avatar.innerHTML="";
- if(avatarUrl){const img=document.createElement("img");img.src=avatarUrl;img.alt="Profile avatar";img.referrerPolicy="no-referrer";img.onerror=()=>{avatar.textContent=(displayName[0]||"R").toUpperCase()};avatar.appendChild(img)}
- else avatar.textContent=(displayName[0]||"R").toUpperCase();
+
+ const avatar=document.getElementById("profileAvatar");
+ avatar.innerHTML="";
+ const fallback=(displayName[0]||"R").toUpperCase();
+ let avatarUrl=null;
+
+ try{
+  avatarUrl=await findProfileAvatar(user.id);
+ }catch(error){
+  console.warn("Could not load profile avatar from Storage:",error);
+ }
+
+ if(!avatarUrl)avatarUrl=meta.avatar_url||meta.picture||meta.photo_url||null;
+
+ if(avatarUrl){
+  const img=document.createElement("img");
+  img.src=avatarUrl;
+  img.alt="Profile avatar";
+  img.referrerPolicy="no-referrer";
+  img.onerror=()=>{
+   avatar.innerHTML="";
+   avatar.textContent=fallback;
+  };
+  avatar.appendChild(img);
+ }else{
+  avatar.textContent=fallback;
+ }
 }
 async function syncAuth(){
  const {data}=await supabaseClient.auth.getSession();
