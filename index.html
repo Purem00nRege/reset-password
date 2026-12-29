@@ -128,13 +128,42 @@ h1{font-size:clamp(48px,5.4vw,68px);letter-spacing:-3.4px;line-height:1.02;margi
 @media(max-width:800px){.nav-links{display:none}.hero{grid-template-columns:1fr;padding-top:75px;text-align:left}.visual{height:330px}.section-head{text-align:center}.features{grid-template-columns:1fr}}
 @media(max-width:480px){.nav{padding:0 16px}.hero{padding:65px 18px 75px}.visual{height:280px}.auth-card{border-radius:14px}}
 
+
+.nav-links a{cursor:pointer}
+.products-view{display:none!important;padding:38px 24px 90px}
+.products-view.active{display:block!important}
+.products-wrap{width:100%;max-width:1010px;margin:0 auto}
+.products-heading{margin:5px 0 25px}
+.products-heading h2{font:600 29px 'Space Grotesk';margin:8px 0}
+.products-heading p{color:var(--muted);font-size:13px;margin:0}
+.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.product-card{min-height:275px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:15px;background:#10131a;box-shadow:0 15px 40px rgba(0,0,0,.25)}
+.product-card:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,11,.05),rgba(5,7,11,.12) 48%,rgba(5,7,11,.94));pointer-events:none}
+.product-art{height:180px;padding:20px;display:flex;align-items:flex-start;justify-content:space-between;position:relative;background:radial-gradient(circle at 75% 30%,rgba(67,117,220,.45),transparent 30%),linear-gradient(125deg,#222b3c,#111722 55%,#090b10)}
+.product-fn .product-art{background:radial-gradient(circle at 72% 25%,rgba(30,151,177,.45),transparent 30%),linear-gradient(125deg,#20363b,#121e27 55%,#090b10)}
+.product-dbd{grid-column:1/-1}
+.product-dbd .product-art{height:195px;background:radial-gradient(circle at 60% 35%,rgba(161,70,95,.38),transparent 30%),linear-gradient(125deg,#30202a,#17151e 55%,#090b10)}
+.game-symbol{font:700 23px 'Space Grotesk';width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);color:white;backdrop-filter:blur(8px)}
+.product-status{font-size:9px;letter-spacing:1px;color:#b9d0ff;border:1px solid rgba(111,157,255,.3);background:rgba(57,105,205,.14);padding:7px 9px;border-radius:5px}
+.product-status.invite{color:#ffb27b;border-color:rgba(255,155,90,.3);background:rgba(180,90,30,.12)}
+.product-info{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:17px 19px 19px;background:linear-gradient(180deg,rgba(13,16,22,.95),#0d0f14)}
+.product-info h3{font:600 17px 'Space Grotesk';margin:0 0 4px}
+.product-info p{color:#858c9a;font-size:11px;margin:0 0 13px}
+.product-action{padding:9px 14px;border-radius:20px;background:#477cff;border-color:#477cff;font-size:11px}
+.price{text-align:right;white-space:nowrap}
+.price strong{display:block;font:700 25px 'Space Grotesk';letter-spacing:-1px}
+.price small{display:block;color:#828895;font-size:10px;margin-top:3px}
+.demo-prices{font-size:10px;color:#6f7785;margin:17px 2px}
+@media(max-width:700px){.product-grid{grid-template-columns:1fr}.product-dbd{grid-column:auto}.products-view{padding:28px 17px 65px}.nav-links{display:flex;position:static;transform:none;margin-left:auto;margin-right:10px;padding:3px}.nav-links a{padding:9px 11px;font-size:11px}.nav-actions{gap:5px}.nav-actions .btn{padding:9px 10px;font-size:10px}}
+@media(max-width:420px){.nav{gap:6px}.brand{font-size:15px;letter-spacing:1px}.brand-mark{width:28px;height:28px}.nav-links a{padding:8px 8px}.nav-actions .btn{padding:8px}.product-info h3{font-size:15px}.price strong{font-size:21px}}
+
 </style>
 </head>
 <body>
 <canvas id="snow"></canvas>
 <header class="nav">
 <a class="brand" href="#" id="brandHome"><span class="brand-mark">R</span> REDNOVA</a>
-<nav class="nav-links"><a href="#home" data-home class="nav-current">Main</a></nav>
+<nav class="nav-links"><a href="#home" data-home class="nav-current">Main</a><a href="#products" data-view="products">All Products</a></nav>
 <div class="nav-actions" id="navActions">
 <button class="btn" data-go="login">Login</button>
 <button class="btn btn-primary" data-go="register">Register</button>
@@ -159,6 +188,14 @@ h1{font-size:clamp(48px,5.4vw,68px);letter-spacing:-3.4px;line-height:1.02;margi
 <div class="feature"><div class="feature-icon">↗</div><h3>Account recovery</h3><p>Reset your password using the link sent to your email address.</p></div>
 </div></div>
 </section>
+<section id="productsView" class="view products-view"><div class="products-wrap">
+<div class="products-heading"><span class="card-kicker">REDNOVA STORE</span><h2>Products for games</h2><p>Browse the current REDNOVA collection.</p></div>
+<div class="product-grid">
+<article class="product-card product-cs"><div class="product-art"><span class="game-symbol">CS</span><span class="product-status">AVAILABLE NOW</span></div><div class="product-info"><div><h3>REDNOVA for CS2</h3><p>Counter-Strike 2</p><button class="btn product-action" data-go="register">Get access <span>›</span></button></div><div class="price"><strong>€19.99</strong><small>30 days</small></div></div></article>
+<article class="product-card product-fn"><div class="product-art"><span class="game-symbol">FN</span><span class="product-status">COMING SOON</span></div><div class="product-info"><div><h3>REDNOVA for Fortnite</h3><p>Fortnite</p><button class="btn product-action" data-go="register">Get access <span>›</span></button></div><div class="price"><strong>€14.99</strong><small>30 days</small></div></div></article>
+<article class="product-card product-dbd"><div class="product-art"><span class="game-symbol">DBD</span><span class="product-status invite">INVITE ONLY</span></div><div class="product-info"><div><h3>REDNOVA for Dead by Daylight</h3><p>Dead by Daylight</p><button class="btn product-action" data-go="register">Learn more <span>›</span></button></div><div class="price"><strong>€9.99</strong><small>30 days</small></div></div></article>
+</div><p class="demo-prices">Demo prices for layout preview. No purchases are processed.</p>
+</div></section>
 <section id="loginView" class="view"><div class="auth-card">
 <div class="card-kicker">Welcome back</div><h2>Sign in</h2><p class="sub">Welcome back. Pick up where you left off.</p>
 <form id="loginForm"><div class="field"><label for="loginEmail">EMAIL ADDRESS</label><input id="loginEmail" type="email" placeholder="name@email.com" autocomplete="email" required></div><div class="field"><label for="loginPassword">PASSWORD</label><input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password" required></div>
@@ -202,7 +239,7 @@ const authStorage = {
 const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
  auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit"}
 });
-const views = ["home","login","register","forgot","reset","profile"];
+const views = ["home","products","login","register","forgot","reset","profile"];
 const homeView=document.getElementById("homeView");
 let isAuthenticated=false;
 function showView(name){
@@ -214,7 +251,7 @@ function showView(name){
 function setMessage(id,text,type=""){const el=document.getElementById(id);el.textContent=text;el.className="message"+(type?" "+type:"")}
 function setBusy(button,busy,label){button.disabled=busy;button.textContent=busy?"Processing...":label}
 function cleanHash(){history.replaceState(null,document.title,location.pathname+location.search)}
-document.querySelectorAll("[data-go]").forEach(el=>el.addEventListener("click",()=>showView(el.dataset.go)));
+document.querySelectorAll("[data-go]").forEach(el=>el.addEventListener("click",()=>showView(el.dataset.go)));\ndocument.querySelectorAll("[data-view]").forEach(el=>el.addEventListener("click",()=>showView(el.dataset.view)));
 document.querySelectorAll("[data-home],#brandHome").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();showView("home")}));
 document.getElementById("year").textContent=new Date().getFullYear();
 document.getElementById("remember").checked=rememberChoice;
