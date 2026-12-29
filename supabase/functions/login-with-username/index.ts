@@ -1,24 +1,22 @@
 import { withSupabase } from "jsr:@supabase/server@^1";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Content-Type": "application/json",
-  "Cache-Control": "no-store",
-};
-
 function json(body: Record<string, unknown>, status = 200) {
-  return new Response(JSON.stringify(body), {
+  return Response.json(body, {
     status,
-    headers: corsHeaders,
+    headers: {
+      "Cache-Control": "no-store",
+    },
   });
 }
 
 export default {
+  // withSupabase handles CORS and OPTIONS preflight automatically.
   fetch: withSupabase({ auth: "none" }, async (req, ctx) => {
-    if (req.method === "OPTIONS") {
-      return new Response("ok", { headers: corsHeaders });
+    if (req.method === "GET") {
+      return json({
+        status: "ok",
+        function: "login-with-username",
+      });
     }
 
     if (req.method !== "POST") {
@@ -50,7 +48,7 @@ export default {
         return json({ error: "Unable to sign in right now. Please try again." }, 500);
       }
 
-      // Same response for unknown usernames, duplicate usernames, and wrong passwords.
+      // Keep the response the same for unknown/duplicate usernames and wrong passwords.
       if (!profiles || profiles.length !== 1 || !profiles[0]?.email) {
         return json({ error: "Invalid username or password." }, 400);
       }
