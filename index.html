@@ -1006,7 +1006,10 @@ body:after{
 .dashboard-tile-copy>span{color:#a99a9d;font-size:11px;line-height:1.5}
 .dashboard-arrow{flex:none;color:#ff6b73;font-size:9px;font-weight:800;letter-spacing:.7px;white-space:nowrap}
 @media(max-width:520px){.dashboard-tile{padding:18px;gap:12px}.dashboard-arrow{font-size:8px}.dashboard-tile-copy strong{font-size:15px}}
-.feature-icon{display:none!important}.feature{padding-top:25px}</style>
+.feature-icon{display:none!important}.feature{padding-top:25px}
+.account-extra-grid{margin-top:12px}
+.license-key-placeholder{display:block;width:100%;margin:0 0 12px;padding:13px 14px;border:1px solid rgba(255,55,62,.22);border-radius:8px;background:rgba(5,2,3,.65);color:#aaa;font:inherit;font-size:12px}
+</style>
 </head>
 <body>
 <canvas id="snow"></canvas>
@@ -1229,12 +1232,40 @@ body:after{
   </div>
  </div>
 </section>
+<section id="transactionsView" class="view account-feature-view">
+ <div class="account-feature-wrap">
+  <div class="card-kicker">ACCOUNT MANAGEMENT</div>
+  <div class="account-feature-heading"><h2>Transaction History</h2><p>Your REDNOVA purchase records.</p></div>
+  <div class="account-feature-card">
+   <span class="account-feature-tag">PAYMENT RECORDS</span>
+   <h3>No transactions yet</h3>
+   <p>Your completed purchases will appear here. Transaction history will be available once payments are connected.</p>
+  </div>
+ </div>
+</section>
+<section id="activationView" class="view account-feature-view">
+ <div class="account-feature-wrap">
+  <div class="card-kicker">PRODUCT ACCESS</div>
+  <div class="account-feature-heading"><h2>License Activation</h2><p>Activate your REDNOVA product key.</p></div>
+  <div class="account-feature-card">
+   <span class="account-feature-tag">LICENSE KEY</span>
+   <h3>Activate a product</h3>
+   <p>License activation will be available here once the activation system is connected.</p>
+   <input class="license-key-placeholder" type="text" placeholder="Enter your license key" disabled aria-label="License key">
+   <button class="btn support-disabled" type="button" disabled>Activation unavailable</button>
+  </div>
+ </div>
+</section>
 <section id="profileView" class="view profile-dashboard-view">
  <div class="profile-dashboard">
   <div class="profile-dashboard-heading"><div><span class="card-kicker">ACCOUNT CENTER</span><h2>Welcome back, <span id="profileDashboardName">REDNOVA user</span></h2><p>Manage your account and REDNOVA services.</p></div><div class="avatar dashboard-avatar" id="profileAvatar">R</div></div>
   <div class="profile-dashboard-grid">
    <button class="dashboard-tile" type="button" data-view="subscriptions"><span class="dashboard-tile-copy"><small>ACCOUNT</small><strong>My Subscriptions</strong><span>View your active products, access status and expiration dates.</span></span><span class="dashboard-arrow">VIEW DETAILS&nbsp; ↗</span></button>
    <button class="dashboard-tile" type="button" data-view="support"><span class="dashboard-tile-copy"><small>HELP &amp; SUPPORT</small><strong>Support Center</strong><span>Find help with your account and REDNOVA products.</span></span><span class="dashboard-arrow">GET HELP&nbsp; ↗</span></button>
+  </div>
+  <div class="profile-dashboard-grid account-extra-grid">
+   <button class="dashboard-tile" type="button" data-view="transactions"><span class="dashboard-tile-copy"><small>PAYMENTS</small><strong>Transaction History</strong><span>Review your purchases and payment records.</span></span><span class="dashboard-arrow">VIEW HISTORY&nbsp; ↗</span></button>
+   <button class="dashboard-tile" type="button" data-view="activation"><span class="dashboard-tile-copy"><small>PRODUCT ACCESS</small><strong>License Activation</strong><span>Activate a REDNOVA product with your license key.</span></span><span class="dashboard-arrow">ACTIVATE&nbsp; ↗</span></button>
   </div>
   <div class="profile-dashboard-details"><div class="profile-meta">EMAIL<strong id="profileEmailDetail">-</strong></div><div class="profile-meta">ACCOUNT CREATED<strong id="profileCreated">-</strong></div></div>
   <div class="profile-dashboard-footer"><span id="profileEmail" class="profile-email"></span><button class="btn" id="logoutButton">Sign out</button></div>
@@ -1277,14 +1308,14 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
   flowType:"implicit"
  }
 });
-const views = ["home","products","updates","download","subscriptions","support","purchase","login","register","forgot","reset","profile"];
+const views = ["home","products","updates","download","subscriptions","support","transactions","activation","purchase","login","register","forgot","reset","profile"];
 const homeView=document.getElementById("homeView");
 let isAuthenticated=false;
 let pendingProduct=null;
 const productCatalog={cs2:{name:"REDNOVA for CS2",game:"Counter-Strike 2",price:"€4.99",period:"30 days"},fortnite:{name:"REDNOVA for Fortnite",game:"Fortnite",price:"€14.99",period:"30 days"},dbd:{name:"REDNOVA for Dead by Daylight",game:"Dead by Daylight",price:"€9.99",period:"30 days"}};
 function showView(name){
  if(isPasswordRecoveryFlow&&name!=="reset")name="reset";
- document.querySelectorAll(".nav-links a").forEach(a=>a.classList.toggle("nav-current",(name==="home"&&a.hasAttribute("data-home"))||(name==="products"&&a.dataset.view==="products")||(name==="updates"&&a.dataset.view==="updates")||(name==="download"&&a.dataset.view==="download")||(name==="subscriptions"&&a.dataset.view==="subscriptions")||(name==="support"&&a.dataset.view==="support")));
+ document.querySelectorAll(".nav-links a").forEach(a=>a.classList.toggle("nav-current",(name==="home"&&a.hasAttribute("data-home"))||(name==="products"&&a.dataset.view==="products")||(name==="updates"&&a.dataset.view==="updates")||(name==="download"&&a.dataset.view==="download")||(name==="subscriptions"&&a.dataset.view==="subscriptions")||(name==="support"&&a.dataset.view==="support")||(name==="transactions"&&a.dataset.view==="transactions")||(name==="activation"&&a.dataset.view==="activation")));
  views.forEach(v=>{const el=document.getElementById(v+"View");if(el)el.classList.toggle("active",v!=="home"&&v===name)});
  homeView.style.display=name==="home"?"block":"none";
  window.scrollTo({top:0,behavior:"smooth"});
