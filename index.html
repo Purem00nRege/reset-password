@@ -916,6 +916,22 @@ body:after{
   transition:none!important;
  }
 }
+
+/* Independent randomized movement for each decorative red background line */
+.background-waves path{
+ animation:none!important;
+ transform-box:fill-box;
+ transform-origin:center;
+ will-change:transform,opacity;
+}
+@media(prefers-reduced-motion:reduce){
+ .background-waves path{
+  animation:none!important;
+  transition:none!important;
+  transform:none!important;
+  opacity:1!important;
+ }
+}
 </style>
 </head>
 <body>
@@ -1527,7 +1543,68 @@ boot();
 
 /* Snowfall */
 (()=>{const canvas=document.getElementById("snow"),ctx=canvas.getContext("2d");let w,h,flakes=[];const count=window.innerWidth<600?55:105;
- function resize(){w=canvas.width=window.innerWidth*devicePixelRatio;h=canvas.height=window.innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);w=window.innerWidth;h=window.innerHeight;flakes=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.5,s:Math.random()*.75+.25,d:Math.random()*.6-.3,a:Math.random()*.55+.15}))}
+ function resize(){w=canvas.width=window.innerWidth*devicePixelRatio;h=canvas.height=window.innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);w=window.innerWidth;h=window.innerHeight;flakes=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.5,s:Math.random()*.75+.25,d:Math.random()*.6-.3,a:Math.rando
+/* Give every red background wave its own slow, changing movement. */
+(()=>{
+ const paths=[...document.querySelectorAll(".background-waves path")];
+ if(!paths.length)return;
+
+ const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
+ let timers=[];
+
+ const random=(min,max)=>min+Math.random()*(max-min);
+
+ function clearMotion(){
+  timers.forEach(timer=>clearTimeout(timer));
+  timers=[];
+  paths.forEach(path=>{
+   path.style.transition="none";
+   path.style.transform="none";
+   path.style.opacity="";
+  });
+ }
+
+ function schedule(path,delay){
+  const timer=setTimeout(()=>{
+   if(motion.matches)return;
+
+   const x=random(-23,23);
+   const y=random(-17,17);
+   const scale=random(.985,1.022);
+   const duration=random(8500,17500);
+
+   path.style.transition=
+    "transform "+duration+"ms cubic-bezier(.4,0,.2,1), opacity "+
+    duration+"ms ease-in-out";
+   path.style.transform=
+    "translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0) scale("+scale.toFixed(3)+")";
+   path.style.opacity=random(.68,1).toFixed(2);
+
+   schedule(path,duration+random(700,2600));
+  },delay);
+  timers.push(timer);
+ }
+
+ function startMotion(){
+  clearMotion();
+  if(motion.matches)return;
+
+  paths.forEach((path,index)=>{
+   path.style.transformBox="fill-box";
+   path.style.transformOrigin="center";
+   schedule(path,random(100,6500)+index*random(80,260));
+  });
+ }
+
+ startMotion();
+ if(typeof motion.addEventListener==="function"){
+  motion.addEventListener("change",startMotion);
+ }else if(typeof motion.addListener==="function"){
+  motion.addListener(startMotion);
+ }
+})();
+
+m()*.55+.15}))}
  function draw(){ctx.clearRect(0,0,w,h);for(const f of flakes){ctx.beginPath();ctx.fillStyle="rgba(235,240,255,"+f.a+")";ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.d+Math.sin(f.y*.008)*.18;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}if(f.x>w+5)f.x=-5;if(f.x< -5)f.x=w+5}requestAnimationFrame(draw)}
  window.addEventListener("resize",resize);resize();draw();
 })();
