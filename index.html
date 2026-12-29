@@ -663,6 +663,7 @@ const initialQueryParams = new URLSearchParams(location.search);
 let isPasswordRecoveryFlow =
  initialHashParams.get("type") === "recovery" ||
  initialQueryParams.get("type") === "recovery" ||
+ initialQueryParams.has("code") ||
  (initialQueryParams.has("token_hash") && initialQueryParams.get("type") === "recovery");
 
 let rememberChoice = localStorage.getItem("rednova_remember") !== "false";
