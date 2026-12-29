@@ -734,7 +734,7 @@ document.getElementById("loginForm").addEventListener("submit",async e=>{
  setBusy(btn,true,"Login");
 
  try{
-  const {data,error}=await supabaseClient.functions.invoke("login-with-username",{
+  const {data,error}=await supabaseClient.functions.invoke("bright-api",{
    body:{username,password}
   });
   if(error){
