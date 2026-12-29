@@ -251,7 +251,8 @@ function showView(name){
 function setMessage(id,text,type=""){const el=document.getElementById(id);el.textContent=text;el.className="message"+(type?" "+type:"")}
 function setBusy(button,busy,label){button.disabled=busy;button.textContent=busy?"Processing...":label}
 function cleanHash(){history.replaceState(null,document.title,location.pathname+location.search)}
-document.querySelectorAll("[data-go]").forEach(el=>el.addEventListener("click",()=>showView(el.dataset.go)));\ndocument.querySelectorAll("[data-view]").forEach(el=>el.addEventListener("click",()=>showView(el.dataset.view)));
+document.querySelectorAll("[data-go]").forEach(el=>el.addEventListener("click",()=>showView(el.dataset.go)));
+document.querySelectorAll("[data-view]").forEach(el=>el.addEventListener("click",()=>showView(el.dataset.view)));
 document.querySelectorAll("[data-home],#brandHome").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();showView("home")}));
 document.getElementById("year").textContent=new Date().getFullYear();
 document.getElementById("remember").checked=rememberChoice;
