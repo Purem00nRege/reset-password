@@ -959,13 +959,28 @@ body:after{
 .download-bottom{display:flex;justify-content:space-between;gap:12px;max-width:650px;margin:17px auto 0;color:#827679;font-size:9px}
 .download-bottom span:first-child{display:flex;align-items:center;gap:7px}
 @media(max-width:520px){.download-view{padding:30px 16px 60px}.download-heading{align-items:flex-start;flex-direction:column}.download-heading h2{font-size:27px}.download-card{padding:20px}.download-bottom{flex-direction:column}}
-.download-logo img{display:block;width:86px;height:58px;object-fit:contain;image-rendering:auto}.download-logo{display:flex;align-items:center;justify-content:center;width:92px;height:70px;border:1px solid rgba(255,35,35,.18);border-radius:13px;background:rgba(255,20,20,.035)}.download-card-top{gap:0}</style>
+.download-logo img{display:block;width:86px;height:58px;object-fit:contain;image-rendering:auto}.download-logo{display:flex;align-items:center;justify-content:center;width:92px;height:70px;border:1px solid rgba(255,35,35,.18);border-radius:13px;background:rgba(255,20,20,.035)}.download-card-top{gap:0}
+.account-feature-view{display:none!important;min-height:calc(100vh - 82px);padding:55px 24px 90px}
+.account-feature-view.active{display:block!important}
+.account-feature-wrap{max-width:900px;margin:0 auto}
+.account-feature-heading{margin:12px 0 28px}
+.account-feature-heading h2{margin:0 0 7px;font:700 32px 'Space Grotesk';letter-spacing:-1px;color:#f7f3f3}
+.account-feature-heading p{margin:0;color:#a99ea0;font-size:13px}
+.account-feature-card{max-width:650px;margin:0 auto;padding:34px;border:1px solid rgba(235,0,14,.4);border-radius:17px;background:radial-gradient(ellipse at 85% 0,rgba(160,0,10,.16),transparent 45%),linear-gradient(145deg,rgba(22,5,7,.97),rgba(7,2,3,.98));box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.account-feature-icon{width:44px;height:44px;display:grid;place-items:center;margin-bottom:22px;border:1px solid rgba(255,45,55,.35);border-radius:12px;background:rgba(90,0,8,.2);color:#ff343d;font-size:22px}
+.account-feature-tag{color:#ff777b;font-size:9px;font-weight:800;letter-spacing:1.3px}
+.account-feature-card h3{margin:10px 0;color:#f8f2f2;font:700 22px 'Space Grotesk'}
+.account-feature-card p{max-width:490px;margin:0 0 24px;color:#928588;font-size:12px;line-height:1.8}
+.support-disabled{border:1px solid rgba(255,55,62,.2);background:rgba(95,10,15,.16);color:#987d80;cursor:not-allowed;opacity:.75}
+@media(max-width:800px){.nav-links{gap:0}.nav-links a{padding:9px 10px;font-size:10px}}
+@media(max-width:520px){.account-feature-view{padding:35px 16px 65px}.account-feature-heading h2{font-size:27px}.account-feature-card{padding:24px}.nav-links{overflow-x:auto;max-width:100%;justify-content:flex-start}.nav{gap:8px}}
+</style>
 </head>
 <body>
 <canvas id="snow"></canvas>
 <header class="nav">
 <a class="brand" href="#" id="brandHome"><img class="brand-logo" src="assets/rednova-brand.webp" alt="REDNOVA"></a>
-<nav class="nav-links"><a href="#home" data-home class="nav-current">Main</a><a href="#products" data-view="products">All Products</a><a href="#updates" data-view="updates">Updates</a><a href="#download" data-view="download">Download</a></nav>
+<nav class="nav-links"><a href="#home" data-home class="nav-current">Main</a><a href="#products" data-view="products">All Products</a><a href="#updates" data-view="updates">Updates</a><a href="#download" data-view="download">Download</a><a href="#subscriptions" data-view="subscriptions">My Subscriptions</a><a href="#support" data-view="support">Support Center</a></nav>
 <div class="nav-actions" id="navActions">
 <button class="btn" data-go="login">Login</button>
 <button class="btn btn-primary" data-go="register">Register</button>
@@ -1156,6 +1171,32 @@ body:after{
 <form id="resetForm"><div class="field"><label for="newPassword">PASSWORD NOUĂ</label><div class="password-wrap"><input data-password-input id="newPassword" type="password" minlength="6" placeholder="At least 6 characters" autocomplete="new-password" required><button class="password-toggle" type="button" data-password-toggle="newPassword" aria-label="Show password" aria-pressed="false" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><div class="field"><label for="confirmPassword">CONFIRM PASSWORD</label><div class="password-wrap"><input data-password-input id="confirmPassword" type="password" minlength="6" placeholder="Repeat your password" autocomplete="new-password" required><button class="password-toggle" type="button" data-password-toggle="confirmPassword" aria-label="Show password" aria-pressed="false" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><button class="btn btn-primary full" id="resetSubmit" type="submit">Update password</button><div class="message" id="resetMessage" role="status"></div></form>
 <a class="back-home" data-home>← Back to home</a>
 </div></section>
+<section id="subscriptionsView" class="view account-feature-view">
+ <div class="account-feature-wrap">
+  <div class="card-kicker">ACCOUNT MANAGEMENT</div>
+  <div class="account-feature-heading"><h2>My Subscriptions</h2><p>Manage your REDNOVA access in one place.</p></div>
+  <div class="account-feature-card">
+   <div class="account-feature-icon">⌁</div>
+   <span class="account-feature-tag">SUBSCRIPTIONS</span>
+   <h3 id="subscriptionTitle">No active subscriptions</h3>
+   <p id="subscriptionDescription">Your active products and expiration dates will appear here once they are available.</p>
+   <button class="btn btn-primary" data-view="products">Explore products</button>
+  </div>
+ </div>
+</section>
+<section id="supportView" class="view account-feature-view">
+ <div class="account-feature-wrap">
+  <div class="card-kicker">REDNOVA HELP CENTER</div>
+  <div class="account-feature-heading"><h2>Support Center</h2><p>Need help with your account or a product?</p></div>
+  <div class="account-feature-card">
+   <div class="account-feature-icon">◈</div>
+   <span class="account-feature-tag">DISCORD SUPPORT</span>
+   <h3>Support is coming soon</h3>
+   <p>Our support will be available through the official REDNOVA Discord server. The invite link will be added here once the server is ready.</p>
+   <button class="btn support-disabled" type="button" disabled>Discord server unavailable</button>
+  </div>
+ </div>
+</section>
 <section id="profileView" class="view"><div class="auth-card profile-card">
 <div class="card-kicker">Your personal space</div><h2>Your profile</h2><div class="avatar" id="profileAvatar">R</div><h3 id="profileName" style="font:600 19px 'Space Grotesk';margin:0 0 7px">REDNOVA user</h3><p class="profile-email" id="profileEmail"></p>
 <div class="profile-meta">EMAIL<strong id="profileEmailDetail">-</strong></div><div class="profile-meta">ACCOUNT CREATED<strong id="profileCreated">-</strong></div>
@@ -1197,14 +1238,14 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
   flowType:"implicit"
  }
 });
-const views = ["home","products","updates","download","purchase","login","register","forgot","reset","profile"];
+const views = ["home","products","updates","download","subscriptions","support","purchase","login","register","forgot","reset","profile"];
 const homeView=document.getElementById("homeView");
 let isAuthenticated=false;
 let pendingProduct=null;
 const productCatalog={cs2:{name:"REDNOVA for CS2",game:"Counter-Strike 2",price:"€4.99",period:"30 days"},fortnite:{name:"REDNOVA for Fortnite",game:"Fortnite",price:"€14.99",period:"30 days"},dbd:{name:"REDNOVA for Dead by Daylight",game:"Dead by Daylight",price:"€9.99",period:"30 days"}};
 function showView(name){
  if(isPasswordRecoveryFlow&&name!=="reset")name="reset";
- document.querySelectorAll(".nav-links a").forEach(a=>a.classList.toggle("nav-current",(name==="home"&&a.hasAttribute("data-home"))||(name==="products"&&a.dataset.view==="products")||(name==="updates"&&a.dataset.view==="updates")||(name==="download"&&a.dataset.view==="download")));
+ document.querySelectorAll(".nav-links a").forEach(a=>a.classList.toggle("nav-current",(name==="home"&&a.hasAttribute("data-home"))||(name==="products"&&a.dataset.view==="products")||(name==="updates"&&a.dataset.view==="updates")||(name==="download"&&a.dataset.view==="download")||(name==="subscriptions"&&a.dataset.view==="subscriptions")||(name==="support"&&a.dataset.view==="support")));
  views.forEach(v=>{const el=document.getElementById(v+"View");if(el)el.classList.toggle("active",v!=="home"&&v===name)});
  homeView.style.display=name==="home"?"block":"none";
  window.scrollTo({top:0,behavior:"smooth"});
