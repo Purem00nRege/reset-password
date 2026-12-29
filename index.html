@@ -756,7 +756,7 @@ document.getElementById("registerForm").addEventListener("submit",async e=>{
   const {data,error}=await supabaseClient.auth.signUp({
    email,
    password,
-   options:{data:{full_name:name,name}}
+   options:{data:{full_name:name,name,username:name.toLowerCase().trim()}}
   });
   if(error)throw error;
   if(!data?.user)throw new Error("Supabase did not return a user. Please try again.");
