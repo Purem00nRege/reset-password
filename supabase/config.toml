@@ -1,4 +1,4 @@
 project_id = "mclojbxknocojhudcxqj"
 
-[functions.login-with-username]
+[functions.bright-api]
 verify_jwt = false
