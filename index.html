@@ -996,6 +996,16 @@ body:after{
 .profile-dashboard-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07)}
 .profile-dashboard-footer .profile-email{margin:0}
 @media(max-width:600px){.profile-dashboard-view{padding:35px 16px 65px}.profile-dashboard-heading h2{font-size:26px}.profile-dashboard-grid{grid-template-columns:1fr}.dashboard-tile{min-height:125px;padding:20px}.profile-dashboard-details{grid-template-columns:1fr}}
+
+.profile-dashboard{max-width:760px}
+.profile-dashboard-grid{grid-template-columns:minmax(0,1fr);gap:12px;width:100%}
+.dashboard-tile{width:100%;min-width:0;min-height:112px;padding:22px 25px;justify-content:space-between;border-radius:13px;background:linear-gradient(110deg,rgba(35,5,8,.92),rgba(12,5,7,.96));}
+.dashboard-tile-copy{min-width:0;gap:6px}
+.dashboard-tile-copy small{color:#ff737a;font-size:9px;font-weight:800;letter-spacing:1.2px}
+.dashboard-tile-copy strong{font-size:17px}
+.dashboard-tile-copy>span{color:#a99a9d;font-size:11px;line-height:1.5}
+.dashboard-arrow{flex:none;color:#ff6b73;font-size:9px;font-weight:800;letter-spacing:.7px;white-space:nowrap}
+@media(max-width:520px){.dashboard-tile{padding:18px;gap:12px}.dashboard-arrow{font-size:8px}.dashboard-tile-copy strong{font-size:15px}}
 </style>
 </head>
 <body>
@@ -1223,8 +1233,8 @@ body:after{
  <div class="profile-dashboard">
   <div class="profile-dashboard-heading"><div><span class="card-kicker">ACCOUNT CENTER</span><h2>Welcome back, <span id="profileDashboardName">REDNOVA user</span></h2><p>Manage your account and REDNOVA services.</p></div><div class="avatar dashboard-avatar" id="profileAvatar">R</div></div>
   <div class="profile-dashboard-grid">
-   <button class="dashboard-tile" type="button" data-view="subscriptions"><span class="dashboard-tile-icon">⌁</span><span class="dashboard-tile-copy"><strong>My Subscriptions</strong><small>View your active products and access details.</small></span><span class="dashboard-arrow">↗</span></button>
-   <button class="dashboard-tile" type="button" data-view="support"><span class="dashboard-tile-icon">◈</span><span class="dashboard-tile-copy"><strong>Support Center</strong><small>Get help with your account and products.</small></span><span class="dashboard-arrow">↗</span></button>
+   <button class="dashboard-tile" type="button" data-view="subscriptions"><span class="dashboard-tile-copy"><small>ACCOUNT</small><strong>My Subscriptions</strong><span>View your active products, access status and expiration dates.</span></span><span class="dashboard-arrow">VIEW DETAILS&nbsp; ↗</span></button>
+   <button class="dashboard-tile" type="button" data-view="support"><span class="dashboard-tile-copy"><small>HELP &amp; SUPPORT</small><strong>Support Center</strong><span>Find help with your account and REDNOVA products.</span></span><span class="dashboard-arrow">GET HELP&nbsp; ↗</span></button>
   </div>
   <div class="profile-dashboard-details"><div class="profile-meta">EMAIL<strong id="profileEmailDetail">-</strong></div><div class="profile-meta">ACCOUNT CREATED<strong id="profileCreated">-</strong></div></div>
   <div class="profile-dashboard-footer"><span id="profileEmail" class="profile-email"></span><button class="btn" id="logoutButton">Sign out</button></div>
