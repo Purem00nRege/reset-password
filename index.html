@@ -1,113 +1,256 @@
-
 <!DOCTYPE html>
 <html lang="ro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>REDNOVA | Resetare parolă</title>
+<meta name="theme-color" content="#08090d">
+<title>REDNOVA | Enter the next level</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+:root{--bg:#08090d;--panel:rgba(17,19,27,.82);--line:rgba(255,255,255,.09);--muted:#9295a3;--white:#f5f6fa;--red:#ff3155;--red2:#d80d38;--glow:rgba(255,49,85,.22)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#080808;color:white;font-family:Arial}
-.container{width:360px;max-width:90%;padding:35px;background:#111;border:1px solid #292929;border-radius:12px;text-align:center}
-.logo{font-size:32px;font-weight:bold;color:#ff1744;margin-bottom:20px}
-input{width:100%;padding:14px;margin:8px 0;background:#191919;border:1px solid #333;border-radius:7px;color:white}
-button{width:100%;padding:14px;margin-top:12px;background:#ff1744;border:0;border-radius:7px;color:white;font-weight:bold;cursor:pointer}
-#message{font-size:13px;margin-top:18px;color:#ddd}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 35%,rgba(108,20,43,.18),transparent 42%),radial-gradient(ellipse at 85% 85%,rgba(28,38,70,.2),transparent 38%),#08090d}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;opacity:.65}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.nav{height:82px;max-width:1180px;margin:auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:10}
+.brand{display:flex;align-items:center;gap:11px;font:700 21px 'Space Grotesk';letter-spacing:2px}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#ff526e,#b90031);display:grid;place-items:center;box-shadow:0 0 25px var(--glow);font-size:18px}
+.nav-links{display:flex;align-items:center;gap:30px;color:#b9bbc5;font-size:13px}
+.nav-links a:hover{color:white}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.btn{border:1px solid var(--line);border-radius:11px;padding:12px 18px;background:rgba(255,255,255,.04);color:white;font-weight:600;font-size:13px;transition:.2s}
+.btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08)}
+.btn-primary{background:linear-gradient(135deg,#ff4566,#df123f);border:0;box-shadow:0 8px 30px rgba(255,35,78,.2)}
+.btn-primary:hover{background:linear-gradient(135deg,#ff5a77,#ed1748);box-shadow:0 10px 35px rgba(255,35,78,.32)}
+.hero{max-width:1180px;margin:0 auto;padding:100px 28px 112px;min-height:620px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:55px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,65,99,.25);background:rgba(255,49,85,.07);border-radius:99px;padding:8px 13px;color:#ff8297;font-size:11px;letter-spacing:1.6px;text-transform:uppercase}
+.pulse{width:7px;height:7px;background:#ff4566;border-radius:50%;box-shadow:0 0 12px #ff4566}
+h1{font:700 clamp(48px,6.6vw,82px)/.99 'Space Grotesk';letter-spacing:-4px;margin:26px 0 22px;max-width:680px}
+h1 span{color:var(--red);text-shadow:0 0 45px rgba(255,49,85,.2)}
+.hero-copy{color:#a6a8b4;font-size:16px;line-height:1.8;max-width:510px}
+.hero-buttons{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero-buttons .btn{padding:15px 22px}
+.hero-note{display:flex;align-items:center;gap:10px;color:#747785;font-size:11px;margin-top:26px}
+.hero-note i{width:4px;height:4px;border-radius:50%;background:#ff4566}
+.visual{height:390px;position:relative;display:grid;place-items:center}
+.orbit{position:absolute;width:310px;height:310px;border:1px solid rgba(255,67,100,.18);border-radius:50%;box-shadow:0 0 80px rgba(255,30,75,.07),inset 0 0 70px rgba(255,30,75,.04);animation:orbit 18s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.07);border-radius:50%;inset:25px}
+.orbit:after{inset:-28px;border-color:rgba(255,255,255,.035)}
+.core{width:190px;height:190px;border-radius:45px;transform:rotate(45deg);background:linear-gradient(145deg,rgba(255,67,100,.22),rgba(67,14,34,.18));border:1px solid rgba(255,105,130,.4);box-shadow:0 0 90px rgba(255,35,78,.2),inset 0 0 50px rgba(255,80,110,.12);display:grid;place-items:center;backdrop-filter:blur(8px)}
+.core-inner{transform:rotate(-45deg);font:700 74px 'Space Grotesk';color:#ff526f;text-shadow:0 0 35px rgba(255,50,90,.7)}
+.float-card{position:absolute;padding:13px 16px;border:1px solid var(--line);border-radius:13px;background:rgba(17,19,27,.8);backdrop-filter:blur(15px);box-shadow:0 15px 45px rgba(0,0,0,.25);font-size:11px;color:#aeb0bc}
+.float-card strong{display:block;color:white;font-size:13px;margin-top:5px}
+.float-one{top:48px;right:0}.float-two{bottom:42px;left:0}
+.section{max-width:1180px;margin:0 auto;padding:40px 28px 110px}
+.section-head{text-align:center;margin-bottom:38px}
+.section-head h2{font:600 34px 'Space Grotesk';margin:12px 0}
+.section-head p{color:var(--muted);font-size:14px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{padding:25px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));min-height:180px}
+.feature-icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:rgba(255,49,85,.1);color:#ff607b;font-size:18px;margin-bottom:19px}
+.feature h3{font:600 16px 'Space Grotesk';margin:0 0 9px}
+.feature p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.footer{border-top:1px solid var(--line);padding:25px 28px;color:#6f7280;font-size:11px;text-align:center}
+.view{display:none;min-height:calc(100vh - 82px);padding:45px 20px 80px;position:relative;z-index:2}
+.view.active{display:flex;align-items:flex-start;justify-content:center}
+.auth-card{width:100%;max-width:440px;margin:28px auto;padding:34px;border:1px solid var(--line);border-radius:22px;background:var(--panel);backdrop-filter:blur(22px);box-shadow:0 25px 90px rgba(0,0,0,.35)}
+.card-kicker{color:#ff7289;text-transform:uppercase;font-size:10px;letter-spacing:2px;font-weight:700}
+.auth-card h2{font:600 30px 'Space Grotesk';letter-spacing:-1px;margin:12px 0 8px}
+.sub{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 25px}
+.field{margin:15px 0}
+.field label{display:block;color:#c5c6cf;font-size:11px;font-weight:600;margin-bottom:8px}
+.field input{width:100%;padding:14px 15px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(4,5,9,.65);color:white;outline:none;transition:.2s}
+.field input:focus{border-color:rgba(255,65,99,.65);box-shadow:0 0 0 3px rgba(255,49,85,.08)}
+.field input::placeholder{color:#656876}
+.full{width:100%;padding:15px;margin-top:8px}
+.form-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted);margin:14px 0}
+.check{display:flex;align-items:center;gap:8px;cursor:pointer}
+.check input{accent-color:var(--red)}
+.text-link{color:#ff6b84;cursor:pointer}
+.text-link:hover{color:#ff9aac}
+.switch{border-top:1px solid var(--line);margin-top:22px;padding-top:20px;text-align:center;font-size:12px;color:var(--muted)}
+.message{font-size:12px;line-height:1.6;margin-top:15px;min-height:18px;color:#ff9aaa}
+.message.success{color:#80e0b0}
+.message:empty{display:none}
+.back-home{display:block;text-align:center;color:#8b8e9b;font-size:11px;margin-top:22px;cursor:pointer}
+.profile-card{text-align:center}
+.avatar{width:90px;height:90px;border-radius:50%;margin:0 auto 17px;border:2px solid rgba(255,73,105,.65);background:linear-gradient(145deg,#272a36,#11131a);display:grid;place-items:center;overflow:hidden;font:600 30px 'Space Grotesk';color:#ff7189;box-shadow:0 0 35px rgba(255,49,85,.15)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.profile-email{color:var(--muted);font-size:13px;margin:0 0 22px;overflow-wrap:anywhere}
+.profile-meta{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;font-size:11px;color:var(--muted);margin:22px 0}
+.profile-meta strong{display:block;color:#e5e6eb;font-size:13px;margin-top:5px;font-weight:500}
+.hidden{display:none!important}
+.mobile-menu{display:none}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:75px;gap:10px;text-align:center}.hero-copy{margin:auto}.hero-buttons,.hero-note{justify-content:center}.visual{height:310px}.orbit{width:245px;height:245px}.core{width:150px;height:150px;border-radius:35px}.core-inner{font-size:60px}.float-one{right:7%}.float-two{left:7%}.features{grid-template-columns:1fr}.section{padding-bottom:70px}.nav-links{display:none}.nav{padding:0 18px}.nav-actions .btn{padding:10px 12px;font-size:11px}}
+@media(max-width:480px){.nav{height:70px}.brand{font-size:18px}.brand-mark{width:30px;height:30px}.nav-actions{gap:7px}.nav-actions .btn{padding:9px 10px}.hero{padding:65px 20px 75px;min-height:auto}h1{font-size:51px;letter-spacing:-3px}.hero-copy{font-size:14px}.visual{height:270px}.orbit{width:215px;height:215px}.core{width:130px;height:130px}.core-inner{font-size:52px}.float-card{font-size:9px;padding:10px}.float-one{top:30px}.float-two{bottom:20px}.auth-card{padding:26px 21px;margin:12px auto}.view{padding:20px 14px 55px}.section-head h2{font-size:28px}}
 </style>
 </head>
 <body>
-<div class="container">
-<div class="logo">REDNOVA</div>
-<h2>Parolă nouă</h2>
-<p>Introdu parola nouă pentru contul tău.</p>
-
-<form id="form" hidden>
-<input id="password" type="password" placeholder="Parolă nouă" minlength="6" required>
-<input id="confirm" type="password" placeholder="Confirmă parola" minlength="6" required>
-<button id="submit" type="submit">Schimbă parola</button>
-</form>
-<div id="message">Se verifică linkul...</div>
+<canvas id="snow"></canvas>
+<header class="nav">
+<a class="brand" href="#" id="brandHome"><span class="brand-mark">R</span> REDNOVA</a>
+<nav class="nav-links"><a href="#home" data-home>Acasă</a><a href="#features" data-home>Platformă</a><a href="#features" data-home>Despre</a></nav>
+<div class="nav-actions" id="navActions">
+<button class="btn" data-go="login">Autentificare</button>
+<button class="btn btn-primary" data-go="register">Începe acum</button>
 </div>
-
+</header>
+<main>
+<section id="homeView" class="home-view">
+<div class="hero">
+<div>
+<div class="eyebrow"><span class="pulse"></span> YOUR NEXT CHAPTER STARTS HERE</div>
+<h1>Reinventează<br><span>următorul nivel.</span></h1>
+<p class="hero-copy">Un spațiu construit pentru un nou început. Intră în universul REDNOVA și păstrează-ți contul la un click distanță.</p>
+<div class="hero-buttons"><button class="btn btn-primary" data-go="register">Creează un cont <span aria-hidden="true">↗</span></button><button class="btn" data-go="login">Am deja cont</button></div>
+<div class="hero-note"><i></i> Acces securizat <i></i> Experiență simplă <i></i> Mereu conectat</div>
+</div>
+<div class="visual" aria-hidden="true"><div class="orbit"></div><div class="core"><div class="core-inner">R</div></div><div class="float-card float-one">REDNOVA ACCESS<strong>Secure identity</strong></div><div class="float-card float-two">STATUS<strong>● System online</strong></div></div>
+</div>
+<div class="section" id="features"><div class="section-head"><div class="card-kicker">Built around you</div><h2>Totul începe aici</h2><p>Instrumentele esențiale pentru contul tău, într-un singur loc.</p></div>
+<div class="features">
+<div class="feature"><div class="feature-icon">⌁</div><h3>Acces securizat</h3><p>Autentificare și gestionarea sesiunii prin infrastructura Supabase Auth.</p></div>
+<div class="feature"><div class="feature-icon">✳</div><h3>Contul tău</h3><p>Un profil personal, cu datele asociate contului tău și acces rapid la logout.</p></div>
+<div class="feature"><div class="feature-icon">↗</div><h3>Recuperează accesul</h3><p>Resetează parola prin linkul trimis la adresa de email asociată contului.</p></div>
+</div></div>
+</section>
+<section id="loginView" class="view"><div class="auth-card">
+<div class="card-kicker">Welcome back</div><h2>Intră în cont</h2><p class="sub">Continuă de unde ai rămas. REDNOVA te așteaptă.</p>
+<form id="loginForm"><div class="field"><label for="loginEmail">ADRESĂ DE EMAIL</label><input id="loginEmail" type="email" placeholder="nume@email.com" autocomplete="email" required></div><div class="field"><label for="loginPassword">PAROLĂ</label><input id="loginPassword" type="password" placeholder="Parola ta" autocomplete="current-password" required></div>
+<div class="form-row"><label class="check"><input id="remember" type="checkbox" checked> Ține-mă minte</label><a class="text-link" data-go="forgot">Ai uitat parola?</a></div>
+<button class="btn btn-primary full" id="loginSubmit" type="submit">Autentificare</button><div class="message" id="loginMessage" role="status"></div></form>
+<div class="switch">Nu ai cont? <a class="text-link" data-go="register">Creează unul</a></div><a class="back-home" data-home>← Înapoi la pagina principală</a>
+</div></section>
+<section id="registerView" class="view"><div class="auth-card">
+<div class="card-kicker">Join the next level</div><h2>Creează contul</h2><p class="sub">Începe experiența REDNOVA cu un cont nou.</p>
+<form id="registerForm"><div class="field"><label for="registerName">NUME</label><input id="registerName" type="text" placeholder="Cum te numești?" autocomplete="name" maxlength="60" required></div><div class="field"><label for="registerEmail">ADRESĂ DE EMAIL</label><input id="registerEmail" type="email" placeholder="nume@email.com" autocomplete="email" required></div><div class="field"><label for="registerPassword">PAROLĂ</label><input id="registerPassword" type="password" placeholder="Minimum 6 caractere" minlength="6" autocomplete="new-password" required></div>
+<label class="check" style="font-size:11px;color:var(--muted);margin:15px 0"><input type="checkbox" id="terms" required> Confirm că am cel puțin 16 ani și accept termenii platformei.</label>
+<button class="btn btn-primary full" id="registerSubmit" type="submit">Creează contul</button><div class="message" id="registerMessage" role="status"></div></form>
+<div class="switch">Ai deja cont? <a class="text-link" data-go="login">Autentifică-te</a></div><a class="back-home" data-home>← Înapoi la pagina principală</a>
+</div></section>
+<section id="forgotView" class="view"><div class="auth-card">
+<div class="card-kicker">Account recovery</div><h2>Ai uitat parola?</h2><p class="sub">Introdu emailul contului. Îți trimitem un link pentru resetarea parolei.</p>
+<form id="forgotForm"><div class="field"><label for="forgotEmail">ADRESĂ DE EMAIL</label><input id="forgotEmail" type="email" placeholder="nume@email.com" autocomplete="email" required></div><button class="btn btn-primary full" id="forgotSubmit" type="submit">Trimite linkul</button><div class="message" id="forgotMessage" role="status"></div></form>
+<div class="switch"><a class="text-link" data-go="login">← Înapoi la autentificare</a></div>
+</div></section>
+<section id="resetView" class="view"><div class="auth-card">
+<div class="card-kicker">Secure your account</div><h2>Parolă nouă</h2><p class="sub">Alege o parolă nouă pentru contul tău REDNOVA.</p>
+<form id="resetForm"><div class="field"><label for="newPassword">PAROLĂ NOUĂ</label><input id="newPassword" type="password" minlength="6" placeholder="Minimum 6 caractere" autocomplete="new-password" required></div><div class="field"><label for="confirmPassword">CONFIRMĂ PAROLA</label><input id="confirmPassword" type="password" minlength="6" placeholder="Repetă parola" autocomplete="new-password" required></div><button class="btn btn-primary full" id="resetSubmit" type="submit">Schimbă parola</button><div class="message" id="resetMessage" role="status"></div></form>
+<a class="back-home" data-home>← Înapoi la pagina principală</a>
+</div></section>
+<section id="profileView" class="view"><div class="auth-card profile-card">
+<div class="card-kicker">Your personal space</div><h2>Profilul tău</h2><div class="avatar" id="profileAvatar">R</div><h3 id="profileName" style="font:600 19px 'Space Grotesk';margin:0 0 7px">Utilizator REDNOVA</h3><p class="profile-email" id="profileEmail"></p>
+<div class="profile-meta">EMAIL<strong id="profileEmailDetail">-</strong></div><div class="profile-meta">CONT CREAT<strong id="profileCreated">-</strong></div>
+<button class="btn btn-primary full" id="logoutButton">Deconectare</button><div class="message" id="profileMessage" role="status"></div>
+</div></section>
+</main>
+<footer class="footer">© <span id="year"></span> REDNOVA. Built for what's next.</footer>
 <script>
-const client = window.supabase.createClient(
-"https://mclojbxknocojhudcxqj.supabase.co",
-"sb_publishable_IaQhWeaMcVeRyk8J0CHHuQ_hDORYbjR",
-{
-auth:{
-persistSession:true,
-autoRefreshToken:true,
-detectSessionInUrl:true,
-flowType:"implicit"
+const SUPABASE_URL = "https://mclojbxknocojhudcxqj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_IaQhWeaMcVeRyk8J0CHHuQ_hDORYbjR";
+let rememberChoice = localStorage.getItem("rednova_remember") !== "false";
+const authStorage = {
+ getItem: async key => (rememberChoice ? localStorage : sessionStorage).getItem(key),
+ setItem: async (key,value) => (rememberChoice ? localStorage : sessionStorage).setItem(key,value),
+ removeItem: async key => { localStorage.removeItem(key); sessionStorage.removeItem(key); }
+};
+const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+ auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit"}
+});
+const views = ["home","login","register","forgot","reset","profile"];
+const homeView=document.getElementById("homeView");
+function showView(name){
+ views.forEach(v=>{const el=document.getElementById(v+"View");if(el)el.classList.toggle("active",v!=="home"&&v===name)});
+ homeView.style.display=name==="home"?"block":"none";
+ window.scrollTo({top:0,behavior:"smooth"});
 }
+function setMessage(id,text,type=""){const el=document.getElementById(id);el.textContent=text;el.className="message"+(type?" "+type:"")}
+function setBusy(button,busy,label){button.disabled=busy;button.textContent=busy?"Se procesează...":label}
+function cleanHash(){history.replaceState(null,document.title,location.pathname+location.search)}
+document.querySelectorAll("[data-go]").forEach(el=>el.addEventListener("click",()=>showView(el.dataset.go)));
+document.querySelectorAll("[data-home],#brandHome").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();showView("home")}));
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("remember").checked=rememberChoice;
+
+async function renderProfile(user){
+ if(!user)return;
+ const meta=user.user_metadata||{};
+ const displayName=meta.full_name||meta.name||meta.username||user.email?.split("@")[0]||"Utilizator REDNOVA";
+ const avatarUrl=meta.avatar_url||meta.picture||meta.photo_url||null;
+ document.getElementById("profileName").textContent=displayName;
+ document.getElementById("profileEmail").textContent=user.email||"";
+ document.getElementById("profileEmailDetail").textContent=user.email||"-";
+ document.getElementById("profileCreated").textContent=user.created_at?new Date(user.created_at).toLocaleDateString("ro-RO"):"-";
+ const avatar=document.getElementById("profileAvatar");avatar.innerHTML="";
+ if(avatarUrl){const img=document.createElement("img");img.src=avatarUrl;img.alt="Avatar profil";img.referrerPolicy="no-referrer";img.onerror=()=>{avatar.textContent=(displayName[0]||"R").toUpperCase()};avatar.appendChild(img)}
+ else avatar.textContent=(displayName[0]||"R").toUpperCase();
+}
+async function syncAuth(){
+ const {data}=await supabaseClient.auth.getSession();
+ if(data.session){await renderProfile(data.session.user);document.getElementById("navActions").innerHTML='<button class="btn btn-primary" data-profile>Profilul meu ↗</button>';document.querySelector("[data-profile]").addEventListener("click",()=>showView("profile"))}
+ else{document.getElementById("navActions").innerHTML='<button class="btn" data-go="login">Autentificare</button><button class="btn btn-primary" data-go="register">Începe acum</button>';document.querySelectorAll("#navActions [data-go]").forEach(el=>el.addEventListener("click",()=>showView(el.dataset.go)))}
+}
+supabaseClient.auth.onAuthStateChange((event,session)=>{setTimeout(async()=>{if(session){await renderProfile(session.user);if(event==="SIGNED_IN")showView("profile")}await syncAuth()},0)});
+
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();const btn=document.getElementById("loginSubmit");const email=document.getElementById("loginEmail").value.trim();const password=document.getElementById("loginPassword").value;
+ rememberChoice=document.getElementById("remember").checked;localStorage.setItem("rednova_remember",String(rememberChoice));
+ setBusy(btn,true,"Autentificare");
+ const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+ if(error){setMessage("loginMessage",error.message);setBusy(btn,false,"Autentificare");return}
+ setMessage("loginMessage","Autentificare reușită.","success");await syncAuth();showView("profile");setBusy(btn,false,"Autentificare");
+});
+document.getElementById("registerForm").addEventListener("submit",async e=>{
+ e.preventDefault();const btn=document.getElementById("registerSubmit");const name=document.getElementById("registerName").value.trim();const email=document.getElementById("registerEmail").value.trim();const password=document.getElementById("registerPassword").value;
+ setBusy(btn,true,"Creează contul");
+ const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name,name}}});
+ if(error){setMessage("registerMessage",error.message);setBusy(btn,false,"Creează contul");return}
+ if(data.session){setMessage("registerMessage","Cont creat cu succes.","success");await syncAuth();showView("profile")}
+ else setMessage("registerMessage","Contul a fost creat. Verifică emailul pentru confirmarea înregistrării.","success");
+ setBusy(btn,false,"Creează contul");
+});
+document.getElementById("forgotForm").addEventListener("submit",async e=>{
+ e.preventDefault();const btn=document.getElementById("forgotSubmit");const email=document.getElementById("forgotEmail").value.trim();setBusy(btn,true,"Trimite linkul");
+ const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ if(error)setMessage("forgotMessage",error.message);else setMessage("forgotMessage","Dacă adresa este asociată unui cont, vei primi un email cu linkul de resetare. Verifică și Spam.","success");
+ setBusy(btn,false,"Trimite linkul");
+});
+document.getElementById("resetForm").addEventListener("submit",async e=>{
+ e.preventDefault();const password=document.getElementById("newPassword").value;const confirm=document.getElementById("confirmPassword").value;const btn=document.getElementById("resetSubmit");
+ if(password!==confirm){setMessage("resetMessage","Parolele nu coincid.");return}
+ setBusy(btn,true,"Schimbă parola");const {error}=await supabaseClient.auth.updateUser({password});
+ if(error){setMessage("resetMessage",error.message);setBusy(btn,false,"Schimbă parola");return}
+ setMessage("resetMessage","Parola a fost schimbată. Te poți autentifica acum.","success");await supabaseClient.auth.signOut();cleanHash();setTimeout(()=>showView("login"),1300);setBusy(btn,false,"Schimbă parola");
+});
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+ const {error}=await supabaseClient.auth.signOut();if(error){setMessage("profileMessage",error.message);return}
+ localStorage.removeItem("sb-mclojbxknocojhudcxqj-auth-token");sessionStorage.clear();await syncAuth();showView("home");
 });
 
-const form=document.getElementById("form");
-const message=document.getElementById("message");
-const button=document.getElementById("submit");
-
-async function init(){
-const hash=new URLSearchParams(location.hash.substring(1));
-const error=hash.get("error_description");
-
-if(error){
-message.textContent=decodeURIComponent(error.replace(/\+/g," "));
-return;
+async function boot(){
+ const params=new URLSearchParams(location.hash.slice(1));const query=new URLSearchParams(location.search);
+ const authError=params.get("error_description")||query.get("error_description");
+ if(authError){showView("login");setMessage("loginMessage",authError.replace(/\+/g," "));return}
+ const recovery=params.get("type")==="recovery"||query.get("type")==="recovery";
+ if(recovery){showView("reset");const access=params.get("access_token"),refresh=params.get("refresh_token");if(access&&refresh){const {error}=await supabaseClient.auth.setSession({access_token:access,refresh_token:refresh});if(error)setMessage("resetMessage","Link invalid: "+error.message)}else{const {data}=await supabaseClient.auth.getSession();if(!data.session)setMessage("resetMessage","Linkul a expirat sau nu este valid. Cere unul nou.")}return}
+ const {data}=await supabaseClient.auth.getSession();if(data.session){await syncAuth();showView("profile")}else showView("home");
 }
+boot();
 
-if(hash.get("access_token") && hash.get("refresh_token")){
-const {error}=await client.auth.setSession({
-access_token:hash.get("access_token"),
-refresh_token:hash.get("refresh_token")
-});
-if(error){
-message.textContent="Link invalid: "+error.message;
-return;
-}
-}
-
-const {data,error:sessionError}=await client.auth.getSession();
-
-if(sessionError || !data.session){
-message.textContent="Linkul a expirat sau nu este valid. Cere un link nou.";
-return;
-}
-
-form.hidden=false;
-message.textContent="Link valid. Poți schimba parola.";
-}
-
-form.addEventListener("submit",async e=>{
-e.preventDefault();
-
-const password=document.getElementById("password").value;
-const confirm=document.getElementById("confirm").value;
-
-if(password!==confirm){
-message.textContent="Parolele nu coincid!";
-return;
-}
-
-button.disabled=true;
-button.textContent="Se salvează...";
-
-const {error}=await client.auth.updateUser({password});
-
-if(error){
-message.textContent="Eroare: "+error.message;
-button.disabled=false;
-button.textContent="Schimbă parola";
-return;
-}
-
-message.textContent="Parola a fost schimbată cu succes!";
-form.hidden=true;
-
-await client.auth.signOut();
-});
-
-init();
+/* Snowfall */
+(()=>{const canvas=document.getElementById("snow"),ctx=canvas.getContext("2d");let w,h,flakes=[];const count=window.innerWidth<600?55:105;
+ function resize(){w=canvas.width=window.innerWidth*devicePixelRatio;h=canvas.height=window.innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);w=window.innerWidth;h=window.innerHeight;flakes=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.5,s:Math.random()*.75+.25,d:Math.random()*.6-.3,a:Math.random()*.55+.15}))}
+ function draw(){ctx.clearRect(0,0,w,h);for(const f of flakes){ctx.beginPath();ctx.fillStyle="rgba(235,240,255,"+f.a+")";ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.d+Math.sin(f.y*.008)*.18;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}if(f.x>w+5)f.x=-5;if(f.x< -5)f.x=w+5}requestAnimationFrame(draw)}
+ window.addEventListener("resize",resize);resize();draw();
+})();
 </script>
 </body>
 </html>
