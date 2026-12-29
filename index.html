@@ -294,6 +294,13 @@ h1 span{color:#f5f3f3;text-shadow:none}
  .section-head h2{font-size:26px}
 }
 
+
+/* Remove the low-quality launcher preview and rebalance the hero */
+.hero{grid-template-columns:1fr;min-height:470px;align-items:center}
+.hero>div:first-child{max-width:620px}
+.hero .visual.launcher-preview{display:none!important}
+@media(max-width:800px){.hero{grid-template-columns:1fr;min-height:auto}}
+
 </style>
 </head>
 <body>
@@ -316,7 +323,7 @@ h1 span{color:#f5f3f3;text-shadow:none}
 <div class="hero-buttons"><button class="btn btn-primary" data-go="register">Create account <span aria-hidden="true">↗</span></button><button class="btn" data-go="login">I have an account</button></div>
 <div class="hero-note"><i></i> Secure access <i></i> Simple experience <i></i> Always connected</div>
 </div>
-<div class="visual launcher-preview" aria-label="REDNOVA launcher menu"><img class="launcher-menu-image" src="assets/rednova-launcher.webp" alt="REDNOVA launcher preview"></div></div></div>
+</div></div>
 </div>
 <div class="section" id="features"><div class="section-head"><div class="card-kicker">Built around you</div><h2>Everything in one place</h2><p>The essentials for your REDNOVA account.</p></div>
 <div class="features">
