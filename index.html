@@ -597,13 +597,261 @@ body:before{
  stroke-linecap:round;
  stroke-linejoin:round;
 }
+
+/* REDNOVA updates and release notes */
+.updates-view{
+ display:none!important;
+ padding:42px 24px 90px;
+}
+.updates-view.active{
+ display:block!important;
+}
+.updates-wrap{
+ width:100%;
+ max-width:1000px;
+ margin:0 auto;
+}
+.updates-heading{margin:4px 0 25px}
+.updates-heading-row{
+ display:flex;
+ align-items:flex-end;
+ justify-content:space-between;
+ gap:24px;
+ margin-top:9px;
+}
+.updates-heading h2{
+ margin:0 0 7px;
+ color:#f7f3f3;
+ font:700 31px/1.1 'Space Grotesk',sans-serif;
+ letter-spacing:-1.1px;
+}
+.updates-heading p{
+ margin:0;
+ color:#aaa0a2;
+ font-size:13px;
+}
+.updates-current{
+ flex:none;
+ min-width:155px;
+ padding:13px 17px;
+ border:1px solid rgba(220,0,12,.5);
+ border-radius:11px;
+ background:linear-gradient(145deg,rgba(35,5,8,.95),rgba(12,3,4,.9));
+}
+.updates-current span{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ color:#c0aeb0;
+ font-size:9px;
+ font-weight:700;
+ letter-spacing:1.15px;
+}
+.updates-current i,.release-latest i{
+ width:6px;height:6px;border-radius:50%;
+ background:#ff242d;
+ box-shadow:0 0 10px rgba(255,0,12,.8);
+}
+.updates-current strong{
+ display:block;
+ margin-top:6px;
+ color:#fff;
+ font:700 22px 'Space Grotesk',sans-serif;
+ letter-spacing:-.4px;
+}
+.release-featured{
+ position:relative;
+ overflow:hidden;
+ border:1px solid rgba(225,0,12,.56);
+ border-radius:16px;
+ background:
+  radial-gradient(ellipse at 92% 8%,rgba(160,0,8,.19),transparent 40%),
+  linear-gradient(145deg,rgba(24,5,7,.98),rgba(9,3,4,.98));
+ box-shadow:0 18px 55px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.025);
+}
+.release-featured:before{
+ content:"";
+ position:absolute;
+ width:340px;height:340px;
+ right:-150px;top:-210px;
+ border:1px solid rgba(255,0,12,.2);
+ border-radius:50%;
+ box-shadow:0 0 0 24px rgba(255,0,12,.025),0 0 0 50px rgba(255,0,12,.018);
+ pointer-events:none;
+}
+.release-top{
+ position:relative;
+ z-index:1;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:17px 22px;
+ border-bottom:1px solid rgba(255,255,255,.07);
+}
+.release-latest{
+ display:flex;align-items:center;gap:8px;
+ color:#ff777b;font-size:9px;font-weight:800;letter-spacing:1.3px;
+}
+.release-build{
+ color:#827678;font-size:9px;font-weight:700;letter-spacing:1.3px;
+}
+.release-main{
+ position:relative;z-index:1;
+ display:flex;align-items:center;gap:36px;
+ padding:25px 24px 22px;
+}
+.release-version{
+ min-width:185px;
+ padding-right:28px;
+ border-right:1px solid rgba(255,255,255,.09);
+}
+.release-version>span{
+ color:#8f7e80;font-size:9px;font-weight:700;letter-spacing:1.4px;
+}
+.release-version h3{
+ margin:5px 0 0;color:#fff;
+ font:700 34px/1 'Space Grotesk',sans-serif;
+ letter-spacing:-1.5px;
+}
+.release-version h3 b{color:#ff343c}
+.release-summary h4{
+ margin:0 0 6px;color:#f5eeee;
+ font:700 17px 'Space Grotesk',sans-serif;
+}
+.release-summary p{
+ max-width:540px;margin:0;color:#b8abad;
+ font-size:12px;line-height:1.65;
+}
+.release-changes{
+ position:relative;z-index:1;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:0 28px;
+ padding:0 24px 22px;
+}
+.release-change{
+ display:flex;gap:13px;
+ padding:15px 0;
+ border-top:1px solid rgba(255,255,255,.075);
+}
+.release-change>span{
+ color:#a50b12;
+ font:700 12px 'Space Grotesk',sans-serif;
+ padding-top:1px;
+}
+.release-change strong{
+ color:#f1e9ea;font-size:12px;font-weight:700;
+}
+.release-change p{
+ margin:5px 0 0;color:#a89c9e;
+ font-size:11px;line-height:1.55;
+}
+.updates-history-heading{
+ display:flex;align-items:flex-end;justify-content:space-between;
+ margin:36px 0 17px;
+}
+.updates-history-heading h3{
+ margin:6px 0 0;color:#f4eeee;
+ font:700 22px 'Space Grotesk',sans-serif;
+ letter-spacing:-.5px;
+}
+.updates-history-caption{
+ color:#75686a;font-size:9px;font-weight:700;letter-spacing:1.2px;
+}
+.release-history{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:13px;
+}
+.release-card{
+ min-width:0;
+ padding:18px 18px 19px;
+ border:1px solid rgba(190,0,10,.34);
+ border-radius:13px;
+ background:linear-gradient(145deg,rgba(19,5,7,.9),rgba(9,3,4,.94));
+}
+.release-card-top{
+ display:flex;align-items:center;justify-content:space-between;
+ margin-bottom:13px;
+}
+.release-version-small{
+ color:#ff666c;font:700 12px 'Space Grotesk',sans-serif;
+ letter-spacing:.5px;
+}
+.release-dot{
+ width:6px;height:6px;border-radius:50%;background:#7d171c;
+}
+.release-card h4{
+ margin:0 0 7px;color:#f3eded;
+ font:700 14px 'Space Grotesk',sans-serif;
+}
+.release-card p{
+ min-height:36px;margin:0 0 12px;color:#a99ea0;
+ font-size:11px;line-height:1.55;
+}
+.release-card ul{
+ list-style:none;padding:0;margin:0;
+}
+.release-card li{
+ position:relative;padding:7px 0 7px 13px;
+ border-top:1px solid rgba(255,255,255,.055);
+ color:#c2b8ba;font-size:10px;line-height:1.45;
+}
+.release-card li:before{
+ content:"";position:absolute;left:0;top:12px;
+ width:4px;height:4px;border-radius:50%;background:#ee2029;
+}
+.updates-footer-note{
+ display:flex;align-items:center;gap:9px;
+ margin-top:19px;color:#85797b;font-size:10px;
+}
+.updates-footer-note span{
+ width:5px;height:5px;border-radius:50%;background:#eb171f;
+}
+@media(max-width:800px){
+ .updates-view{padding:30px 18px 70px}
+ .release-history{grid-template-columns:1fr 1fr}
+ .release-card:last-child{grid-column:1/-1}
+}
+@media(max-width:700px){
+ .nav-links{gap:1px}
+ .nav-links a{padding:8px 9px;font-size:10px}
+ .updates-heading-row{align-items:flex-start}
+ .release-main{gap:22px}
+ .release-version{min-width:155px;padding-right:20px}
+ .release-version h3{font-size:29px}
+}
+@media(max-width:520px){
+ .updates-view{padding:25px 15px 58px}
+ .updates-heading-row{display:block}
+ .updates-current{display:inline-block;margin-top:16px;min-width:140px}
+ .updates-heading h2{font-size:27px}
+ .release-top{padding:14px 16px}
+ .release-main{display:block;padding:20px 17px 17px}
+ .release-version{min-width:0;padding:0 0 15px;border-right:0;border-bottom:1px solid rgba(255,255,255,.09)}
+ .release-version h3{font-size:30px}
+ .release-summary{padding-top:15px}
+ .release-changes{grid-template-columns:1fr;padding:0 17px 16px}
+ .updates-history-heading{margin-top:29px}
+ .release-history{grid-template-columns:1fr}
+ .release-card:last-child{grid-column:auto}
+ .release-card p{min-height:0}
+ .updates-history-caption{font-size:8px}
+}
+@media(max-width:420px){
+ .nav{width:calc(100% - 18px);gap:3px}
+ .nav .brand{width:100px;flex-basis:100px}
+ .nav-links a{padding:7px 6px;font-size:9px}
+ .nav-actions{gap:4px}
+ .nav-actions .btn{padding:8px 8px;font-size:9px}
+}
 </style>
 </head>
 <body>
 <canvas id="snow"></canvas>
 <header class="nav">
 <a class="brand" href="#" id="brandHome"><img class="brand-logo" src="assets/rednova-brand.webp" alt="REDNOVA"></a>
-<nav class="nav-links"><a href="#home" data-home class="nav-current">Main</a><a href="#products" data-view="products">All Products</a></nav>
+<nav class="nav-links"><a href="#home" data-home class="nav-current">Main</a><a href="#products" data-view="products">All Products</a><a href="#updates" data-view="updates">Updates</a></nav>
 <div class="nav-actions" id="navActions">
 <button class="btn" data-go="login">Login</button>
 <button class="btn btn-primary" data-go="register">Register</button>
@@ -664,6 +912,97 @@ body:before{
 <article class="product-card product-dbd"><div class="product-art" style="--game-image:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/header.jpg)"><span class="game-symbol">DBD</span><span class="product-status">AVAILABLE NOW</span></div><div class="product-info"><div><h3>REDNOVA for Dead by Daylight</h3><p>Dead by Daylight</p><button class="btn product-action" data-product="dbd">Get access <span>›</span></button></div><div class="price"><strong>€9.99</strong><small>30 days</small></div></div></article>
 </div>
 </div></section>
+<section id="updatesView" class="view updates-view">
+ <div class="updates-wrap">
+  <div class="updates-heading">
+   <div class="card-kicker">REDNOVA CHANGELOG</div>
+   <div class="updates-heading-row">
+    <div>
+     <h2>Updates &amp; patch notes</h2>
+     <p>What's new across the REDNOVA account experience.</p>
+    </div>
+    <div class="updates-current">
+     <span><i></i> CURRENT VERSION</span>
+     <strong>BETA 5.5</strong>
+    </div>
+   </div>
+  </div>
+
+  <article class="release-featured">
+   <div class="release-top">
+    <span class="release-latest"><i></i> LATEST RELEASE</span>
+    <span class="release-build">REDNOVA CLIENT</span>
+   </div>
+   <div class="release-main">
+    <div class="release-version">
+     <span>VERSION</span>
+     <h3>BETA <b>5.5</b></h3>
+    </div>
+    <div class="release-summary">
+     <h4>Account experience update</h4>
+     <p>A cleaner sign-in flow, smoother account recovery and a more polished profile experience.</p>
+    </div>
+   </div>
+   <div class="release-changes">
+    <div class="release-change">
+     <span>01</span>
+     <div><strong>Username sign-in</strong><p>Sign in with your REDNOVA username instead of entering your email address.</p></div>
+    </div>
+    <div class="release-change">
+     <span>02</span>
+     <div><strong>Improved password recovery</strong><p>Refined the reset-password flow and added clearer recovery feedback.</p></div>
+    </div>
+    <div class="release-change">
+     <span>03</span>
+     <div><strong>Profile improvements</strong><p>Profile avatars now load from the account's own storage folder.</p></div>
+    </div>
+    <div class="release-change">
+     <span>04</span>
+     <div><strong>Quality-of-life fixes</strong><p>Added password visibility controls and cleaner navigation for signed-in users.</p></div>
+    </div>
+   </div>
+  </article>
+
+  <div class="updates-history-heading">
+   <div><span class="card-kicker">THE ROAD SO FAR</span><h3>Previous versions</h3></div>
+   <span class="updates-history-caption">OLDER BUILDS</span>
+  </div>
+
+  <div class="release-history">
+   <article class="release-card">
+    <div class="release-card-top"><span class="release-version-small">BETA 5.4</span><span class="release-dot"></span></div>
+    <h4>Interface polish</h4>
+    <p>Small visual refinements focused on consistency and easier navigation.</p>
+    <ul>
+     <li>Refined spacing across account pages.</li>
+     <li>Improved mobile navigation layout.</li>
+     <li>Polished button states and form feedback.</li>
+    </ul>
+   </article>
+   <article class="release-card">
+    <div class="release-card-top"><span class="release-version-small">BETA 5.3</span><span class="release-dot"></span></div>
+    <h4>Stability update</h4>
+    <p>Improvements to everyday account interactions.</p>
+    <ul>
+     <li>Improved session handling after sign-in.</li>
+     <li>Fixed inconsistent account-state navigation.</li>
+     <li>Clearer validation messages on forms.</li>
+    </ul>
+   </article>
+   <article class="release-card">
+    <div class="release-card-top"><span class="release-version-small">BETA 5.2</span><span class="release-dot"></span></div>
+    <h4>Account portal refresh</h4>
+    <p>A more organized starting point for REDNOVA accounts.</p>
+    <ul>
+     <li>Updated profile overview and account details.</li>
+     <li>Improved product browsing cards.</li>
+     <li>Refined the dark REDNOVA visual theme.</li>
+    </ul>
+   </article>
+  </div>
+  <div class="updates-footer-note"><span></span> REDNOVA is in active beta. More improvements are on the way.</div>
+ </div>
+</section>
 <section id="purchaseView" class="view purchase-view"><div class="purchase-wrap"><button class="back-products" data-purchase-back>← Back to products</button><div class="purchase-layout"><div class="purchase-main"><span class="card-kicker">ORDER SUMMARY</span><h2>Complete your order</h2><p class="sub">Review your selected product before continuing.</p><div class="order-product"><div class="order-thumb" id="purchaseThumb"></div><div class="order-copy"><strong id="purchaseName">REDNOVA for CS2</strong><span id="purchaseGame">Counter-Strike 2</span><small>Digital access</small></div><strong id="purchasePrice">€19.99</strong></div><div class="order-detail"><span>Subscription period</span><strong id="purchasePeriod">30 days</strong></div><div class="order-detail"><span>Account</span><strong id="purchaseAccount">Signed in</strong></div><div class="order-total"><span>Total</span><strong id="purchaseTotal">€19.99</strong></div><button class="btn btn-primary full" id="placeOrderButton">Continue to payment</button><div class="message" id="purchaseMessage" role="status"></div><p class="purchase-footnote">Secure checkout</p></div><aside class="purchase-side"><div class="side-icon">R</div><h3>REDNOVA</h3><p>Your access, managed in one place.</p><div class="side-line"></div><div class="side-benefit">✓ Account-linked access</div><div class="side-benefit">✓ Clear subscription details</div><div class="side-benefit">✓ Profile-based management</div></aside></div></div></section>
 <section id="loginView" class="view"><div class="auth-card">
 <h2>Sign in</h2><p class="sub">Sign in to access your REDNOVA account.</p>
@@ -730,14 +1069,14 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
   flowType:"implicit"
  }
 });
-const views = ["home","products","purchase","login","register","forgot","reset","profile"];
+const views = ["home","products","updates","purchase","login","register","forgot","reset","profile"];
 const homeView=document.getElementById("homeView");
 let isAuthenticated=false;
 let pendingProduct=null;
 const productCatalog={cs2:{name:"REDNOVA for CS2",game:"Counter-Strike 2",price:"€19.99",period:"30 days"},fortnite:{name:"REDNOVA for Fortnite",game:"Fortnite",price:"€14.99",period:"30 days"},dbd:{name:"REDNOVA for Dead by Daylight",game:"Dead by Daylight",price:"€9.99",period:"30 days"}};
 function showView(name){
  if(isPasswordRecoveryFlow&&name!=="reset")name="reset";
- document.querySelectorAll(".nav-links a").forEach(a=>a.classList.toggle("nav-current",(name==="home"&&a.hasAttribute("data-home"))||(name==="products"&&a.dataset.view==="products")));
+ document.querySelectorAll(".nav-links a").forEach(a=>a.classList.toggle("nav-current",(name==="home"&&a.hasAttribute("data-home"))||(name==="products"&&a.dataset.view==="products")||(name==="updates"&&a.dataset.view==="updates")));
  views.forEach(v=>{const el=document.getElementById(v+"View");if(el)el.classList.toggle("active",v!=="home"&&v===name)});
  homeView.style.display=name==="home"?"block":"none";
  window.scrollTo({top:0,behavior:"smooth"});
