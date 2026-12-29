@@ -667,13 +667,26 @@ let isPasswordRecoveryFlow =
  (initialQueryParams.has("token_hash") && initialQueryParams.get("type") === "recovery");
 
 let rememberChoice = localStorage.getItem("rednova_remember") !== "false";
+const authStorageKey = "sb-mclojbxknocojhudcxqj-auth-token";
+
+// A recovery link must never reuse the previous Remember me session.
+if(isPasswordRecoveryFlow){
+ sessionStorage.removeItem(authStorageKey);
+}
 const authStorage = {
- getItem: async key => (rememberChoice ? localStorage : sessionStorage).getItem(key),
- setItem: async (key,value) => (rememberChoice ? localStorage : sessionStorage).setItem(key,value),
+ getItem: async key => (isPasswordRecoveryFlow ? sessionStorage : (rememberChoice ? localStorage : sessionStorage)).getItem(key),
+ setItem: async (key,value) => (isPasswordRecoveryFlow ? sessionStorage : (rememberChoice ? localStorage : sessionStorage)).setItem(key,value),
  removeItem: async key => { localStorage.removeItem(key); sessionStorage.removeItem(key); }
 };
 const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
- auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit"}
+ auth:{
+  storage:authStorage,
+  persistSession:true,
+  autoRefreshToken:true,
+  // Recovery tokens are handled in boot() so the old remembered session cannot win the race.
+  detectSessionInUrl:!isPasswordRecoveryFlow,
+  flowType:"implicit"
+ }
 });
 const views = ["home","products","purchase","login","register","forgot","reset","profile"];
 const homeView=document.getElementById("homeView");
