@@ -555,6 +555,48 @@ body:before{
     flex-basis:132px;
   }
 }
+
+/* Password visibility controls */
+.password-wrap{
+ position:relative;
+ width:100%;
+}
+.password-wrap input{
+ width:100%;
+ padding-right:48px!important;
+}
+.password-toggle{
+ position:absolute;
+ top:50%;
+ right:10px;
+ transform:translateY(-50%);
+ width:30px;
+ height:30px;
+ display:grid;
+ place-items:center;
+ padding:0;
+ border:0;
+ border-radius:7px;
+ background:transparent;
+ color:#92939d;
+ cursor:pointer;
+ transition:color .18s ease,background .18s ease;
+}
+.password-toggle:hover,
+.password-toggle:focus-visible{
+ color:#ff6269;
+ background:rgba(255,24,32,.09);
+ outline:none;
+}
+.password-toggle svg{
+ width:18px;
+ height:18px;
+ fill:none;
+ stroke:currentColor;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
 </style>
 </head>
 <body>
@@ -625,14 +667,14 @@ body:before{
 <section id="purchaseView" class="view purchase-view"><div class="purchase-wrap"><button class="back-products" data-purchase-back>← Back to products</button><div class="purchase-layout"><div class="purchase-main"><span class="card-kicker">ORDER SUMMARY</span><h2>Complete your order</h2><p class="sub">Review your selected product before continuing.</p><div class="order-product"><div class="order-thumb" id="purchaseThumb"></div><div class="order-copy"><strong id="purchaseName">REDNOVA for CS2</strong><span id="purchaseGame">Counter-Strike 2</span><small>Digital access</small></div><strong id="purchasePrice">€19.99</strong></div><div class="order-detail"><span>Subscription period</span><strong id="purchasePeriod">30 days</strong></div><div class="order-detail"><span>Account</span><strong id="purchaseAccount">Signed in</strong></div><div class="order-total"><span>Total</span><strong id="purchaseTotal">€19.99</strong></div><button class="btn btn-primary full" id="placeOrderButton">Continue to payment</button><div class="message" id="purchaseMessage" role="status"></div><p class="purchase-footnote">Secure checkout</p></div><aside class="purchase-side"><div class="side-icon">R</div><h3>REDNOVA</h3><p>Your access, managed in one place.</p><div class="side-line"></div><div class="side-benefit">✓ Account-linked access</div><div class="side-benefit">✓ Clear subscription details</div><div class="side-benefit">✓ Profile-based management</div></aside></div></div></section>
 <section id="loginView" class="view"><div class="auth-card">
 <h2>Sign in</h2><p class="sub">Sign in to access your REDNOVA account.</p>
-<form id="loginForm"><div class="field"><label for="loginUsername">USERNAME</label><input id="loginUsername" type="text" placeholder="Enter your username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div><div class="field"><label for="loginPassword">PASSWORD</label><input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password" required></div>
+<form id="loginForm"><div class="field"><label for="loginUsername">USERNAME</label><input id="loginUsername" type="text" placeholder="Enter your username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div><div class="field"><label for="loginPassword">PASSWORD</label><div class="password-wrap"><input data-password-input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password" required>><button class="password-toggle" type="button" data-password-toggle="loginPassword" aria-label="Show password" aria-pressed="false" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
 <div class="form-row"><label class="check"><input id="remember" type="checkbox" checked> Remember me</label><a class="text-link" data-go="forgot">Forgot password?</a></div>
 <button class="btn btn-primary full" id="loginSubmit" type="submit">Login</button><div class="message" id="loginMessage" role="status"></div></form>
 <div class="switch">New to REDNOVA? <a class="text-link" data-go="register">Create one</a></div><a class="back-home" data-home>← Back to home</a>
 </div></section>
 <section id="registerView" class="view"><div class="auth-card">
 <div class="card-kicker">Join the next level</div><h2>Create your account</h2><p class="sub">Get started with your REDNOVA account.</p>
-<form id="registerForm"><div class="field"><label for="registerName">NAME</label><input id="registerName" type="text" placeholder="Your name" autocomplete="name" maxlength="60" required></div><div class="field"><label for="registerEmail">EMAIL ADDRESS</label><input id="registerEmail" type="email" placeholder="name@email.com" autocomplete="email" required></div><div class="field"><label for="registerPassword">PASSWORD</label><input id="registerPassword" type="password" placeholder="At least 6 characters" minlength="6" autocomplete="new-password" required></div>
+<form id="registerForm"><div class="field"><label for="registerName">NAME</label><input id="registerName" type="text" placeholder="Your name" autocomplete="name" maxlength="60" required></div><div class="field"><label for="registerEmail">EMAIL ADDRESS</label><input id="registerEmail" type="email" placeholder="name@email.com" autocomplete="email" required></div><div class="field"><label for="registerPassword">PASSWORD</label><div class="password-wrap"><input data-password-input id="registerPassword" type="password" placeholder="At least 6 characters" minlength="6" autocomplete="new-password" required>><button class="password-toggle" type="button" data-password-toggle="registerPassword" aria-label="Show password" aria-pressed="false" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
 <label class="check" style="font-size:11px;color:var(--muted);margin:15px 0"><input type="checkbox" id="terms" required> I confirm that I am at least 16 and agree to the platform terms.</label>
 <button class="btn btn-primary full" id="registerSubmit" type="submit">Create your account</button><div class="message" id="registerMessage" role="status"></div></form>
 <div class="switch">Already have an account? <a class="text-link" data-go="login">Sign in</a></div><a class="back-home" data-home>← Back to home</a>
@@ -644,7 +686,7 @@ body:before{
 </div></section>
 <section id="resetView" class="view"><div class="auth-card">
 <div class="card-kicker">Secure your account</div><h2>New password</h2><p class="sub">Choose a new password for your REDNOVA account.</p>
-<form id="resetForm"><div class="field"><label for="newPassword">PASSWORD NOUĂ</label><input id="newPassword" type="password" minlength="6" placeholder="At least 6 characters" autocomplete="new-password" required></div><div class="field"><label for="confirmPassword">CONFIRM PASSWORD</label><input id="confirmPassword" type="password" minlength="6" placeholder="Repeat your password" autocomplete="new-password" required></div><button class="btn btn-primary full" id="resetSubmit" type="submit">Update password</button><div class="message" id="resetMessage" role="status"></div></form>
+<form id="resetForm"><div class="field"><label for="newPassword">PASSWORD NOUĂ</label><div class="password-wrap"><input data-password-input id="newPassword" type="password" minlength="6" placeholder="At least 6 characters" autocomplete="new-password" required>><button class="password-toggle" type="button" data-password-toggle="newPassword" aria-label="Show password" aria-pressed="false" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><div class="field"><label for="confirmPassword">CONFIRM PASSWORD</label><div class="password-wrap"><input data-password-input id="confirmPassword" type="password" minlength="6" placeholder="Repeat your password" autocomplete="new-password" required>><button class="password-toggle" type="button" data-password-toggle="confirmPassword" aria-label="Show password" aria-pressed="false" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><button class="btn btn-primary full" id="resetSubmit" type="submit">Update password</button><div class="message" id="resetMessage" role="status"></div></form>
 <a class="back-home" data-home>← Back to home</a>
 </div></section>
 <section id="profileView" class="view"><div class="auth-card profile-card">
@@ -827,6 +869,21 @@ async function syncAuth(){
   document.querySelectorAll("#navActions [data-go]").forEach(el=>el.addEventListener("click",()=>showView(el.dataset.go)));
  }
 }
+document.querySelectorAll("[data-password-toggle]").forEach(toggle=>{
+ toggle.addEventListener("click",()=>{
+  const input=document.getElementById(toggle.dataset.passwordToggle);
+  if(!input)return;
+  const show=input.type==="password";
+  input.type=show?"text":"password";
+  toggle.setAttribute("aria-label",show?"Hide password":"Show password");
+  toggle.setAttribute("aria-pressed",String(show));
+  toggle.title=show?"Hide password":"Show password";
+  toggle.innerHTML=show
+   ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.7A10.8 10.8 0 0 1 12 5.5c6.1 0 9.5 6.5 9.5 6.5a15.7 15.7 0 0 1-3.2 3.9"/><path d="M6.2 6.2C3.9 7.7 2.5 12 2.5 12s3.4 6.5 9.5 6.5c1.3 0 2.5-.3 3.5-.8"/></svg>'
+   : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+ });
+});
+
 supabaseClient.auth.onAuthStateChange((event,session)=>{setTimeout(async()=>{
  if(event==="PASSWORD_RECOVERY")isPasswordRecoveryFlow=true;
  isAuthenticated=!!session&&!isPasswordRecoveryFlow;
