@@ -798,7 +798,12 @@ async function syncAuth(){
  if(data.session){await renderProfile(data.session.user);document.getElementById("navActions").innerHTML='<button class="btn btn-primary" data-profile>My Profile ↗</button>';document.querySelector("[data-profile]").addEventListener("click",()=>showView("profile"))}
  else{document.getElementById("navActions").innerHTML='<button class="btn" data-go="login">Login</button><button class="btn btn-primary" data-go="register">Register</button>';document.querySelectorAll("#navActions [data-go]").forEach(el=>el.addEventListener("click",()=>showView(el.dataset.go)))}
 }
-supabaseClient.auth.onAuthStateChange((event,session)=>{setTimeout(async()=>{isAuthenticated=!!session;if(session){await renderProfile(session.user);if(event==="SIGNED_IN")showView("profile")}else if(event==="SIGNED_OUT"){showView("home")}await syncAuth()},0)});
+supabaseClient.auth.onAuthStateChange((event,session)=>{setTimeout(async()=>{
+ isAuthenticated=!!session;
+ if(session)await renderProfile(session.user);
+ if(event==="PASSWORD_RECOVERY")showView("reset");
+ await syncAuth();
+},0)});
 
 document.getElementById("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
@@ -927,11 +932,39 @@ document.getElementById("forgotForm").addEventListener("submit",async e=>{
  setBusy(btn,false,"Send reset link");
 });
 document.getElementById("resetForm").addEventListener("submit",async e=>{
- e.preventDefault();const password=document.getElementById("newPassword").value;const confirm=document.getElementById("confirmPassword").value;const btn=document.getElementById("resetSubmit");
- if(password!==confirm){setMessage("resetMessage","Passwords do not match.");return}
- setBusy(btn,true,"Update password");const {error}=await supabaseClient.auth.updateUser({password});
- if(error){setMessage("resetMessage",error.message);setBusy(btn,false,"Update password");return}
- setMessage("resetMessage","Your password has been updated. You can now sign in.","success");await supabaseClient.auth.signOut();cleanHash();setTimeout(()=>showView("login"),1300);setBusy(btn,false,"Update password");
+ e.preventDefault();
+ const password=document.getElementById("newPassword").value;
+ const confirm=document.getElementById("confirmPassword").value;
+ const btn=document.getElementById("resetSubmit");
+
+ setMessage("resetMessage","");
+ if(password!==confirm){
+  setMessage("resetMessage","Passwords do not match.");
+  return;
+ }
+ if(password.length<6){
+  setMessage("resetMessage","Your password must be at least 6 characters long.");
+  return;
+ }
+
+ setBusy(btn,true,"Update password");
+ try{
+  const {error:updateError}=await supabaseClient.auth.updateUser({password});
+  if(updateError)throw updateError;
+
+  // End the recovery session so the user must sign in manually with the new password.
+  const {error:signOutError}=await supabaseClient.auth.signOut({scope:"local"});
+  if(signOutError)throw signOutError;
+
+  cleanHash();
+  document.getElementById("resetForm").reset();
+  showView("login");
+  setMessage("loginMessage","Your password has been updated. Sign in with your new password.","success");
+ }catch(error){
+  setMessage("resetMessage",error?.message||"Unable to update your password. Please try again.");
+ }finally{
+  setBusy(btn,false,"Update password");
+ }
 });
 document.getElementById("logoutButton").addEventListener("click",async()=>{
  const {error}=await supabaseClient.auth.signOut();if(error){setMessage("profileMessage",error.message);return}
